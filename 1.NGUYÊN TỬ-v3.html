@@ -1,0 +1,3069 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NGUYÊN TỬ - TRƯỜNG THPT TRẦN QUỐC TOẢN | GV: TRẦN THANH VŨ</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            tqtBlue: '#00AEEF',
+            tqtPeach: '#F9B277',
+            tqtRed: '#EE1C25',
+            tqtNavy: '#0B3B60',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Be Vietnam Pro', 'Inter', sans-serif;
+      background-color: #F0F7FF;
+      color: #1E293B;
+    }
+    /* Kí hiệu nguyên tử chuẩn A trên Z dưới bên trái X */
+    .nuclide {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1;
+      margin: 0 2px;
+      font-weight: 700;
+    }
+    .nuclide-nums {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      font-size: 0.68em;
+      line-height: 1.05;
+      margin-right: 1.5px;
+    }
+    .nuclide-sym {
+      font-size: 1.05em;
+    }
+    .tab-scroll::-webkit-scrollbar {
+      height: 5px;
+    }
+    .tab-scroll::-webkit-scrollbar-thumb {
+      background: #93C5FD;
+      border-radius: 999px;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 6px rgba(238, 28, 37, 0.5)); }
+      50% { filter: drop-shadow(0 0 14px rgba(249, 178, 119, 0.9)); }
+    }
+    .logo-glow {
+      animation: pulseGlow 4s infinite ease-in-out;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== HEADER & THƯƠNG HIỆU ==================== -->
+  <header class="bg-[#062B49]/95 backdrop-blur-md text-white shadow-lg border-b-2 border-[#F9B277] sticky top-0 z-40 transition-all">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex flex-col lg:flex-row items-center justify-between gap-2.5">
+      <!-- Logo & Tên phòng học -->
+      <div class="flex items-center gap-3 w-full lg:w-auto justify-between sm:justify-start">
+        <div class="flex items-center gap-3">
+        <!-- SVG Logo Trường THPT Trần Quốc Toản - Đồng Tháp -->
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl overflow-hidden shadow-md border border-white/60 shrink-0 bg-[#00AEEF] logo-glow">
+          <svg viewBox="0 0 220 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Trường THPT Trần Quốc Toản">
+            <rect width="220" height="220" fill="#00AEEF" />
+            <circle cx="110" cy="100" r="84" fill="#F9B277" />
+            <defs>
+              <path id="leftArc" d="M 52,148 A 67,67 0 0,1 86,38" />
+              <path id="rightArc" d="M 134,38 A 67,67 0 0,1 168,148" />
+            </defs>
+            <text fill="#00AEEF" font-family="'Be Vietnam Pro', Arial, sans-serif" font-weight="800" font-size="14.5" letter-spacing="0.8">
+              <textPath href="#leftArc" startOffset="50%" text-anchor="middle">TRƯỜNG THPT</textPath>
+            </text>
+            <text fill="#00AEEF" font-family="'Be Vietnam Pro', Arial, sans-serif" font-weight="800" font-size="14.5" letter-spacing="0.6">
+              <textPath href="#rightArc" startOffset="50%" text-anchor="middle">TRẦN QUỐC TOẢN</textPath>
+            </text>
+            <path d="M 94,65 C 84,54 84,38 80,25 C 88,32 90,44 95,43 C 98,34 94,20 98,10 C 103,18 104,29 101,38 C 100,25 99,11 97,2 C 107,10 112,23 108,36 C 105,46 105,54 110,54 C 115,54 114,34 118,16 C 122,26 121,39 124,38 C 126,28 123,12 128,2 C 134,15 137,37 132,54 C 130,61 127,65 123,66 Z" fill="#EE1C25" />
+            <path d="M 91,63 Q 110,69 129,63 C 132,65 130,69 126,70 Q 110,74 94,70 C 90,69 88,65 91,63 Z" fill="#EE1C25" />
+            <path d="M 89,69 Q 110,76 131,69 C 133,72 130,76 125,77 Q 110,81 95,77 C 90,76 87,72 89,69 Z" fill="#00AEEF" />
+            <path d="M 93,77 Q 110,82 127,77 L 124,83 Q 110,87 96,83 Z" fill="#00AEEF" />
+            <polygon points="101,83 119,83 112,181 108,181" fill="#00AEEF" />
+            <g fill="#FCE0C6" font-family="Arial, sans-serif" font-weight="800" font-size="13.5" text-anchor="middle">
+              <text x="110" y="99">1</text>
+              <text x="110" y="114">9</text>
+              <text x="110" y="129">9</text>
+              <text x="110" y="144">7</text>
+            </g>
+            <g fill="#00AEEF" stroke="#00AEEF" stroke-width="0.6" stroke-linejoin="round">
+              <path d="M 103,144 C 95,140 88,128 84,113 C 88,125 95,135 103,139 Z" />
+              <path d="M 104,132 C 97,128 92,118 89,106 C 93,115 98,124 104,128 Z" />
+              <path d="M 105,120 C 99,116 95,107 93,97 C 96,105 100,113 105,116 Z" />
+              <path d="M 106,108 C 101,105 98,97 97,89 C 99,96 102,102 106,105 Z" />
+              <path d="M 103,145 C 94,148 86,143 80,133 C 87,139 95,142 103,141 Z" />
+              <path d="M 104,133 C 96,135 89,131 84,122 C 90,127 97,130 104,129 Z" />
+              <path d="M 105,121 C 98,123 92,119 88,111 C 93,116 99,118 105,118 Z" />
+              <path d="M 106,109 C 100,111 95,107 92,101 C 96,105 101,107 106,106 Z" />
+            </g>
+            <g fill="#00AEEF" stroke="#00AEEF" stroke-width="0.6" stroke-linejoin="round">
+              <path d="M 117,144 C 125,140 132,128 136,113 C 132,125 125,135 117,139 Z" />
+              <path d="M 116,132 C 123,128 128,118 131,106 C 127,115 122,124 116,128 Z" />
+              <path d="M 115,120 C 121,116 125,107 127,97 C 124,105 120,113 115,116 Z" />
+              <path d="M 114,108 C 119,105 122,97 123,89 C 121,96 118,102 114,105 Z" />
+              <path d="M 117,145 C 126,148 134,143 140,133 C 133,139 125,142 117,141 Z" />
+              <path d="M 116,133 C 124,135 131,131 136,122 C 130,127 123,130 116,129 Z" />
+              <path d="M 115,121 C 122,123 128,119 132,111 C 127,116 121,118 115,118 Z" />
+              <path d="M 114,109 C 120,111 125,107 128,101 C 124,105 119,107 114,106 Z" />
+            </g>
+            <path d="M 35,163 C 62,155 88,162 110,175 C 132,162 158,155 185,163 L 182,175 C 157,168 132,174 110,186 C 88,174 63,168 38,175 Z" fill="#F9B277" stroke="#00AEEF" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M 41,173 C 65,167 88,173 110,185 C 132,173 155,167 179,173 L 176,181 C 153,176 131,181 110,192 C 89,181 67,176 44,181 Z" fill="#F9B277" stroke="#00AEEF" stroke-width="2" stroke-linejoin="round" />
+            <text x="110" y="210" fill="#F9B277" font-family="'Be Vietnam Pro', Arial, sans-serif" font-weight="800" font-size="22.5" letter-spacing="1.8" text-anchor="middle">ĐỒNG THÁP</text>
+          </svg>
+        </div>
+
+        <div class="text-left min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+            <span class="inline-flex items-center gap-1 px-2 py-0.2 rounded-md bg-[#00AEEF]/20 border border-[#00AEEF]/40 text-[#7DD3FC] text-[10px] sm:text-[11px] font-bold tracking-wider uppercase">
+              ⚛️ Hóa học 10 • Chương 1
+            </span>
+            <span class="text-[11px] sm:text-xs text-sky-200/90 font-medium truncate">
+              • GV: <strong class="text-[#F9B277] font-bold">TRẦN THANH VŨ</strong>
+            </span>
+          </div>
+          <h1 class="text-sm sm:text-lg lg:text-xl font-extrabold tracking-tight leading-snug text-white truncate">
+            NGUYÊN TỬ <span class="text-[#F9B277] font-bold">—</span> TRƯỜNG THPT TRẦN QUỐC TOẢN
+          </h1>
+        </div>
+        </div>
+      </div>
+
+      <!-- Bộ chuyển đổi Bài học chính -->
+      <div class="flex items-center gap-1.5 bg-slate-950/50 p-1 rounded-xl border border-white/15 w-full lg:w-auto shrink-0">
+        <button id="btn-tab-b1" onclick="switchLesson(1)" class="flex-1 lg:flex-initial px-3.5 py-1.5 rounded-lg font-bold text-xs sm:text-[13px] transition-all bg-[#00AEEF] text-white shadow-sm whitespace-nowrap">
+          📘 Bài 1. Thành phần nguyên tử
+        </button>
+        <button id="btn-tab-b2" onclick="switchLesson(2)" class="flex-1 lg:flex-initial px-3.5 py-1.5 rounded-lg font-bold text-xs sm:text-[13px] transition-all text-sky-200 hover:text-white hover:bg-white/10 whitespace-nowrap">
+          📗 Bài 2. Nguyên tố hóa học
+        </button>
+      </div>
+    </div>
+
+    <!-- Thanh điều hướng mục con nhanh -->
+    <div class="bg-slate-50/95 backdrop-blur text-slate-700 border-t border-slate-200/80">
+      <div id="subnav-container" class="max-w-7xl mx-auto px-3 sm:px-6 py-1.5 flex items-center gap-1.5 overflow-x-auto tab-scroll text-xs font-semibold">
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== NỘI DUNG CHÍNH ==================== -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 space-y-8">
+
+    <!-- ==================== BÀI 1: THÀNH PHẦN CỦA NGUYÊN TỬ ==================== -->
+    <div id="lesson-1-view" class="space-y-8">
+      <!-- Banner Bài 1 -->
+      <div class="bg-gradient-to-r from-[#0088C6] to-[#00AEEF] rounded-3xl p-5 sm:p-7 text-white shadow-lg flex flex-col md:flex-row items-center justify-between gap-4">
+        <div>
+          <span class="uppercase tracking-wider text-xs font-bold bg-white/20 px-3 py-1 rounded-full">Chương 1 • Cấu tạo nguyên tử</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-2">BÀI 1. THÀNH PHẦN CỦA NGUYÊN TỬ</h2>
+          <p class="text-sky-100 text-sm sm:text-base mt-1">Khám phá cấu tạo nguyên tử qua 3 thí nghiệm lịch sử xoay 3D 360 độ, kích thước - khối lượng và điện tích hạt nhân - số khối.</p>
+        </div>
+        <div class="flex gap-2 flex-wrap justify-center">
+          <span class="bg-white/15 backdrop-blur px-3 py-2 rounded-2xl text-xs font-semibold border border-white/25">🔬 3 Mô phỏng 3D 360°</span>
+          <span class="bg-white/15 backdrop-blur px-3 py-2 rounded-2xl text-xs font-semibold border border-white/25">🧮 16 Bài luyện tập mục</span>
+          <span class="bg-[#F9B277] text-slate-900 px-3 py-2 rounded-2xl text-xs font-bold shadow">📝 45 Câu củng cố</span>
+        </div>
+      </div>
+
+      <!-- MỤC I: CÁC LOẠI HẠT CẤU TẠO NÊN NGUYÊN TỬ -->
+      <section id="b1-m1" class="b1-section space-y-6">
+        <div class="flex items-center gap-3 border-b-2 border-sky-200 pb-3">
+          <div class="w-10 h-10 rounded-xl bg-sky-600 text-white font-extrabold flex items-center justify-center text-lg shadow">I</div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-sky-900">CÁC LOẠI HẠT CẤU TẠO NÊN NGUYÊN TỬ</h3>
+        </div>
+
+        <!-- 3 Mô phỏng thí nghiệm động (Có Xoay 3D 360 độ + Zoom 100%) -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Thí nghiệm 1: Hình 1.1 - Phát hiện Electron -->
+          <div class="bg-white rounded-3xl shadow-md border border-sky-100 overflow-hidden flex flex-col">
+            <div class="bg-sky-50 px-4 py-3 border-b border-sky-100 flex items-center justify-between gap-2">
+              <span class="font-bold text-sky-900 text-sm">🎥 Hình 1.1. Thí nghiệm phát hiện electron</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-sky-200 text-sky-900 shrink-0">Thomson (1897)</span>
+            </div>
+            <div class="p-3 bg-slate-900 relative group">
+              <canvas id="canvas-exp1" height="240" class="rounded-xl bg-slate-950 cursor-grab active:cursor-grabbing touch-none"></canvas>
+              <div class="absolute bottom-5 left-5 px-2 py-1 rounded-lg bg-slate-900/80 text-[10px] font-bold text-sky-300 border border-sky-500/30 pointer-events-none">
+                🔄 Kéo chuột / chạm để xoay 3D 360° (<span id="angle-readout-1">0°, 12°</span>)
+              </div>
+              <button onclick="openZoomModal(1)" class="absolute top-5 right-5 px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-sky-600 text-white border border-white/25 text-xs font-bold shadow-lg backdrop-blur flex items-center gap-1 transition">
+                🔍 Zoom 100%
+              </button>
+            </div>
+            <div class="p-4 flex-grow flex flex-col justify-between space-y-3">
+              <!-- Điều khiển Xoay 3D 360 độ Hình 1.1 -->
+              <div class="bg-slate-100 p-2.5 rounded-xl border border-slate-200 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold text-slate-700">🌐 Xoay 3D 360° & Góc nhìn:</span>
+                  <button onclick="toggleAutoRotate(1)" id="btn-auto-1" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-200 text-slate-700 hover:bg-sky-100">🔄 Tự xoay 360°: TẮT</button>
+                </div>
+                <div class="flex items-center gap-2 text-[10px] font-bold text-slate-600">
+                  <span>Ngang:</span>
+                  <input id="slider-yaw-1" type="range" min="-180" max="180" value="0" oninput="setCamFromSlider(1)" class="w-full accent-sky-600 cursor-pointer h-1.5" />
+                  <span>Dọc:</span>
+                  <input id="slider-pitch-1" type="range" min="-80" max="80" value="12" oninput="setCamFromSlider(1)" class="w-full accent-sky-600 cursor-pointer h-1.5" />
+                </div>
+                <div class="grid grid-cols-4 gap-1" id="view-btns-1">
+                  <button onclick="setExpView(1, 0)" class="view-btn-1 px-1.5 py-1 rounded-lg text-[10px] font-bold bg-sky-600 text-white shadow-sm">Ngang SGK</button>
+                  <button onclick="setExpView(1, 1)" class="view-btn-1 px-1.5 py-1 rounded-lg text-[10px] font-bold bg-white text-slate-700 hover:bg-sky-50">3D 45°</button>
+                  <button onclick="setExpView(1, 2)" class="view-btn-1 px-1.5 py-1 rounded-lg text-[10px] font-bold bg-white text-slate-700 hover:bg-sky-50">Màn tròn</button>
+                  <button onclick="setExpView(1, 3)" class="view-btn-1 px-1.5 py-1 rounded-lg text-[10px] font-bold bg-white text-slate-700 hover:bg-sky-50">Nhìn trên</button>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="toggleExp1()" id="btn-exp1-play" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow">⏸ Tạm dừng</button>
+                <button onclick="resetExp1()" class="px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold">🔄 Làm lại</button>
+                <button onclick="toggleFieldExp1()" id="btn-exp1-field" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow">⚡ Điện trường: BẬT</button>
+              </div>
+              <div class="bg-sky-50/80 rounded-2xl p-3 text-xs sm:text-sm space-y-1.5 border border-sky-100">
+                <p class="font-bold text-sky-900">💡 Giải thích hiện tượng:</p>
+                <p class="text-slate-700">Khi đặt điện áp cao vào hai cực trong ống thủy tinh chân không, từ cực âm phát ra chùm tia đi thẳng tới làm phát sáng màn huỳnh quang. Khi bật điện trường của hai bản kim loại tích điện, chùm tia bị <strong>lệch về phía bản cực dương (+)</strong>.</p>
+                <p class="font-bold text-emerald-700 pt-1">✅ Kết luận: Chùm tia âm cực gồm các hạt mang điện tích âm, gọi là <strong>electron (e)</strong>.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Thí nghiệm 2: Hình 1.2 - Phát hiện hạt nhân nguyên tử -->
+          <div class="bg-white rounded-3xl shadow-md border border-sky-100 overflow-hidden flex flex-col">
+            <div class="bg-sky-50 px-4 py-3 border-b border-sky-100 flex items-center justify-between gap-2">
+              <span class="font-bold text-sky-900 text-sm">🎥 Hình 1.2. Thí nghiệm bắn phá lá vàng</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-200 text-amber-900 shrink-0">Rutherford (1911)</span>
+            </div>
+            <div class="p-3 bg-slate-900 relative group">
+              <canvas id="canvas-exp2" height="240" class="rounded-xl bg-slate-950 cursor-grab active:cursor-grabbing touch-none"></canvas>
+              <div class="absolute bottom-5 left-5 px-2 py-1 rounded-lg bg-slate-900/80 text-[10px] font-bold text-amber-300 border border-amber-500/30 pointer-events-none">
+                🔄 Kéo chuột / chạm để xoay 3D 360° (<span id="angle-readout-2">-22°, 24°</span>)
+              </div>
+              <button onclick="openZoomModal(2)" class="absolute top-5 right-5 px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-amber-600 text-white border border-white/25 text-xs font-bold shadow-lg backdrop-blur flex items-center gap-1 transition">
+                🔍 Zoom 100%
+              </button>
+            </div>
+            <div class="p-4 flex-grow flex flex-col justify-between space-y-3">
+              <!-- Điều khiển Xoay 3D 360 độ Hình 1.2 -->
+              <div class="bg-slate-100 p-2.5 rounded-xl border border-slate-200 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold text-slate-700">🌐 Xoay 3D 360° & Góc nhìn:</span>
+                  <button onclick="toggleAutoRotate(2)" id="btn-auto-2" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-200 text-slate-700 hover:bg-amber-100">🔄 Tự xoay 360°: TẮT</button>
+                </div>
+                <div class="flex items-center gap-2 text-[10px] font-bold text-slate-600">
+                  <span>Ngang:</span>
+                  <input id="slider-yaw-2" type="range" min="-180" max="180" value="-22" oninput="setCamFromSlider(2)" class="w-full accent-amber-600 cursor-pointer h-1.5" />
+                  <span>Dọc:</span>
+                  <input id="slider-pitch-2" type="range" min="-80" max="80" value="24" oninput="setCamFromSlider(2)" class="w-full accent-amber-600 cursor-pointer h-1.5" />
+                </div>
+                <div class="grid grid-cols-4 gap-1" id="view-btns-2">
+                  <button onclick="setExpView(2, 0)" class="view-btn-2 px-1.5 py-1 rounded-lg text-[10px] font-bold bg-amber-600 text-white shadow-sm">3D Toàn cảnh</button>
+                  <button onclick="setExpView(2, 1)" class="view-btn-2 px-1.5 py-1 rounded-lg text-[10px] font-bold bg-white text-slate-700 hover:bg-amber-50">Nhìn trên</button>
+                  <button onclick="setExpView(2, 2)" class="view-btn-2 px-1.5 py-1 rounded-lg text-[10px] font-bold bg-white text-slate-700 hover:bg-amber-50">Góc ngang</button>
+                  <button onclick="setExpView(2, 3)" class="view-btn-2 px-1.5 py-1 rounded-lg text-[10px] font-bold bg-white text-slate-700 hover:bg-amber-50">Sau lá vàng</button>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="toggleExp2()" id="btn-exp2-play" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow">⏸ Tạm dừng</button>
+                <button onclick="resetExp2()" class="px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold">🔄 Làm lại</button>
+              </div>
+              <div class="bg-amber-50/80 rounded-2xl p-3 text-xs sm:text-sm space-y-1.5 border border-amber-100">
+                <p class="font-bold text-amber-900">💡 Giải thích hiện tượng:</p>
+                <p class="text-slate-700">Chiếu chùm hạt α (mang điện tích dương) từ hộp chì vào lá vàng siêu mỏng. Quan sát các đốm sáng trên màn huỳnh quang xung quanh: <strong>hầu hết hạt α xuyên thẳng</strong>, một số ít bị lệch hướng và <strong>rất ít bị bật ngược trở lại</strong>.</p>
+                <p class="font-bold text-emerald-700 pt-1">✅ Kết luận: Nguyên tử có cấu tạo rỗng, ở tâm có <strong>hạt nhân</strong> kích thước rất nhỏ và mang điện tích dương.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Thí nghiệm 3: Hình 1.3 - Mô phỏng vi mô bắn phá lá vàng -->
+          <div class="bg-white rounded-3xl shadow-md border border-sky-100 overflow-hidden flex flex-col">
+            <div class="bg-sky-50 px-4 py-3 border-b border-sky-100 flex items-center justify-between gap-2">
+              <span class="font-bold text-sky-900 text-sm">🎥 Hình 1.3. Mô phỏng vi mô lá vàng</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-purple-200 text-purple-900 shrink-0">Tương tác hạt α</span>
+            </div>
+            <div class="p-3 bg-slate-900 relative group">
+              <canvas id="canvas-exp3" height="240" class="rounded-xl bg-slate-950 cursor-grab active:cursor-grabbing touch-none"></canvas>
+              <div class="absolute bottom-5 left-5 px-2 py-1 rounded-lg bg-slate-900/80 text-[10px] font-bold text-purple-300 border border-purple-500/30 pointer-events-none">
+                🔄 Kéo chuột / chạm để xoay 3D 360° (<span id="angle-readout-3">26°, 18°</span>)
+              </div>
+              <button onclick="openZoomModal(3)" class="absolute top-5 right-5 px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-purple-600 text-white border border-white/25 text-xs font-bold shadow-lg backdrop-blur flex items-center gap-1 transition">
+                🔍 Zoom 100%
+              </button>
+            </div>
+            <div class="p-4 flex-grow flex flex-col justify-between space-y-3">
+              <!-- Điều khiển Xoay 3D 360 độ Hình 1.3 -->
+              <div class="bg-slate-100 p-2.5 rounded-xl border border-slate-200 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold text-slate-700">🌐 Xoay 3D 360° & Góc nhìn:</span>
+                  <button onclick="toggleAutoRotate(3)" id="btn-auto-3" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-200 text-slate-700 hover:bg-purple-100">🔄 Tự xoay 360°: TẮT</button>
+                </div>
+                <div class="flex items-center gap-2 text-[10px] font-bold text-slate-600">
+                  <span>Ngang:</span>
+                  <input id="slider-yaw-3" type="range" min="-180" max="180" value="26" oninput="setCamFromSlider(3)" class="w-full accent-purple-600 cursor-pointer h-1.5" />
+                  <span>Dọc:</span>
+                  <input id="slider-pitch-3" type="range" min="-80" max="80" value="18" oninput="setCamFromSlider(3)" class="w-full accent-purple-600 cursor-pointer h-1.5" />
+                </div>
+                <div class="grid grid-cols-4 gap-1" id="view-btns-3">
+                  <button onclick="setExpView(3, 0)" class="view-btn-3 px-1.5 py-1 rounded-lg text-[10px] font-bold bg-purple-600 text-white shadow-sm">3D Mạng Au</button>
+                  <button onclick="setExpView(3, 1)" class="view-btn-3 px-1.5 py-1 rounded-lg text-[10px] font-bold bg-white text-slate-700 hover:bg-purple-50">Mặt cắt 2D</button>
+                  <button onclick="setExpView(3, 2)" class="view-btn-3 px-1.5 py-1 rounded-lg text-[10px] font-bold bg-white text-slate-700 hover:bg-purple-50">Nhìn trên</button>
+                  <button onclick="setExpView(3, 3)" class="view-btn-3 px-1.5 py-1 rounded-lg text-[10px] font-bold bg-white text-slate-700 hover:bg-purple-50">Dọc chùm tia</button>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="toggleExp3()" id="btn-exp3-play" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow">⏸ Tạm dừng</button>
+                <button onclick="resetExp3()" class="px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold">🔄 Làm lại</button>
+              </div>
+              <div class="bg-purple-50/80 rounded-2xl p-3 text-xs sm:text-sm space-y-1.5 border border-purple-100">
+                <p class="font-bold text-purple-900">💡 Giải thích vi mô:</p>
+                <p class="text-slate-700">• Hạt α đi qua phần không gian rỗng của vỏ electron → <strong>đi thẳng</strong>.<br>• Hạt α đi sượt gần hạt nhân dương (+) → bị lực đẩy tĩnh điện làm <strong>lệch hướng</strong>.<br>• Hạt α va chạm trực diện hạt nhân → <strong>bật ngược lại</strong>.</p>
+                <p class="font-bold text-emerald-700 pt-1">✅ Kết luận: Khối lượng nguyên tử tập trung hầu hết ở hạt nhân (gồm proton và neutron).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODAL ZOOM 100% CHO 3 HÌNH THÍ NGHIỆM (HỖ TRỢ XOAY 3D 360 ĐỘ TRỰC TIẾP) -->
+        <div id="exp-zoom-modal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+          <div class="bg-slate-900 border-2 border-sky-400/50 rounded-3xl w-full max-w-5xl overflow-hidden shadow-2xl flex flex-col">
+            <div class="bg-gradient-to-r from-[#062B49] to-[#0088C6] px-5 py-3.5 flex items-center justify-between text-white">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] font-bold uppercase tracking-wider bg-[#F9B277] text-slate-900 px-2.5 py-0.5 rounded-full">Phóng to 100% • Xoay 3D 360°</span>
+                  <span id="zoom-angle-badge" class="text-xs font-bold bg-white/15 px-2.5 py-0.5 rounded-full text-sky-100">Góc xoay: 0°, 12°</span>
+                </div>
+                <h4 id="zoom-modal-title" class="text-base sm:text-xl font-extrabold mt-1">Hình 1.1. Thí nghiệm phát hiện electron</h4>
+              </div>
+              <button onclick="closeZoomModal()" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm shadow">
+                ✕ Đóng (ESC)
+              </button>
+            </div>
+            <div class="p-4 bg-slate-950 flex-grow relative">
+              <canvas id="canvas-zoom" height="440" class="rounded-2xl bg-slate-950 border border-slate-800 cursor-grab active:cursor-grabbing touch-none"></canvas>
+              <div class="absolute bottom-6 left-7 px-3 py-1.5 rounded-xl bg-slate-900/85 text-xs font-bold text-amber-300 border border-white/15 pointer-events-none">
+                🖱️ Giữ chuột trái (hoặc vuốt chạm) và kéo tự do trên mô hình để xoay 3D 360° mọi góc độ!
+              </div>
+            </div>
+            <div class="bg-slate-900 px-5 py-3.5 border-t border-slate-800 flex flex-col gap-3">
+              <div id="zoom-slider-controls" class="flex flex-wrap items-center gap-4 text-xs font-bold text-slate-200"></div>
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div id="zoom-view-controls" class="flex flex-wrap items-center gap-2"></div>
+                <div id="zoom-action-controls" class="flex flex-wrap items-center gap-2"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chốt kiến thức trọng tâm & Bảng 1.1 -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-sky-200 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h4 class="text-lg font-extrabold text-sky-900 flex items-center gap-2">
+              📌 CHỐT KIẾN THỨC TRỌNG TÂM & BẢNG 1.1
+            </h4>
+            <span class="text-xs font-semibold text-sky-700 bg-sky-100 px-3 py-1 rounded-full">Hạt nhân (p, n) + Vỏ nguyên tử (e)</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div class="bg-sky-50 p-4 rounded-2xl border border-sky-100">
+              <p class="font-bold text-sky-900 mb-1">1. Cấu tạo chung của nguyên tử:</p>
+              <ul class="list-disc list-inside space-y-1 text-slate-700">
+                <li><strong>Hạt nhân</strong> ở tâm nguyên tử: gồm các hạt <strong>proton (p)</strong> mang điện tích dương và <strong>neutron (n)</strong> không mang điện.</li>
+                <li><strong>Vỏ nguyên tử</strong>: gồm các hạt <strong>electron (e)</strong> mang điện tích âm chuyển động xung quanh hạt nhân.</li>
+                <li>Nguyên tử trung hòa về điện nên: <strong>Số proton = Số electron</strong>.</li>
+              </ul>
+            </div>
+            <div class="bg-amber-50 p-4 rounded-2xl border border-amber-100">
+              <p class="font-bold text-amber-900 mb-1">2. Nhận xét quan trọng từ Bảng 1.1:</p>
+              <ul class="list-disc list-inside space-y-1 text-slate-700">
+                <li>Khối lượng 1 proton ≈ 1 neutron ≈ <strong>1 amu</strong>.</li>
+                <li>Khối lượng 1 electron ≈ <strong>0,00055 amu</strong> (nhỏ hơn khối lượng proton khoảng 1837 lần → có thể bỏ qua khi tính khối lượng nguyên tử).</li>
+                <li><strong>m<sub>nguyên tử</sub> ≈ m<sub>hạt nhân</sub> = m<sub>p</sub> + m<sub>n</sub></strong>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Bảng 1.1 chuẩn SGK -->
+          <div class="overflow-x-auto rounded-2xl border border-emerald-200">
+            <table class="w-full text-sm text-center">
+              <thead class="bg-emerald-600 text-white font-bold">
+                <tr>
+                  <th class="py-3 px-4">Hạt</th>
+                  <th class="py-3 px-4">Kí hiệu</th>
+                  <th class="py-3 px-4">Khối lượng (kg)</th>
+                  <th class="py-3 px-4">Khối lượng (amu)</th>
+                  <th class="py-3 px-4">Điện tích (C)</th>
+                  <th class="py-3 px-4">Điện tích tương đối</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-emerald-100 bg-emerald-50/40 font-medium">
+                <tr class="hover:bg-emerald-50">
+                  <td class="py-3 px-4 font-bold text-rose-700">Proton</td>
+                  <td class="py-3 px-4 font-extrabold">p</td>
+                  <td class="py-3 px-4">1,673 · 10<sup>-27</sup></td>
+                  <td class="py-3 px-4">≈ 1</td>
+                  <td class="py-3 px-4 text-rose-700 font-bold">+1,602 · 10<sup>-19</sup></td>
+                  <td class="py-3 px-4 font-extrabold text-rose-700">+1</td>
+                </tr>
+                <tr class="hover:bg-emerald-50">
+                  <td class="py-3 px-4 font-bold text-slate-700">Neutron</td>
+                  <td class="py-3 px-4 font-extrabold">n</td>
+                  <td class="py-3 px-4">1,675 · 10<sup>-27</sup></td>
+                  <td class="py-3 px-4">≈ 1</td>
+                  <td class="py-3 px-4">0</td>
+                  <td class="py-3 px-4 font-extrabold">0</td>
+                </tr>
+                <tr class="hover:bg-emerald-50">
+                  <td class="py-3 px-4 font-bold text-sky-700">Electron</td>
+                  <td class="py-3 px-4 font-extrabold">e</td>
+                  <td class="py-3 px-4">9,109 · 10<sup>-31</sup></td>
+                  <td class="py-3 px-4">1/1837 ≈ 0,00055</td>
+                  <td class="py-3 px-4 text-sky-700 font-bold">-1,602 · 10<sup>-19</sup></td>
+                  <td class="py-3 px-4 font-extrabold text-sky-700">-1</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- MỤC II: KÍCH THƯỚC VÀ KHỐI LƯỢNG CỦA NGUYÊN TỬ -->
+      <section id="b1-m2" class="b1-section space-y-6">
+        <div class="flex items-center gap-3 border-b-2 border-sky-200 pb-3">
+          <div class="w-10 h-10 rounded-xl bg-sky-600 text-white font-extrabold flex items-center justify-center text-lg shadow">II</div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-sky-900">KÍCH THƯỚC VÀ KHỐI LƯỢNG CỦA NGUYÊN TỬ</h3>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white rounded-3xl p-5 shadow-md border border-sky-100 space-y-4">
+            <h4 class="text-lg font-extrabold text-sky-800 flex items-center gap-2">
+              📏 1. Kích thước của nguyên tử
+            </h4>
+            <div class="bg-gradient-to-br from-slate-900 to-sky-950 rounded-2xl p-4 text-white flex flex-col sm:flex-row items-center gap-4">
+              <div class="w-36 h-36 shrink-0 flex items-center justify-center relative">
+                <svg viewBox="0 0 140 140" class="w-full h-full">
+                  <circle cx="70" cy="70" r="62" fill="rgba(56,189,248,0.15)" stroke="#38BDF8" stroke-width="2" stroke-dasharray="4 3" />
+                  <ellipse cx="70" cy="70" rx="55" ry="22" fill="none" stroke="rgba(125,211,252,0.5)" stroke-width="1.2" transform="rotate(30 70 70)" />
+                  <ellipse cx="70" cy="70" rx="55" ry="22" fill="none" stroke="rgba(125,211,252,0.5)" stroke-width="1.2" transform="rotate(-30 70 70)" />
+                  <circle cx="70" cy="70" r="4" fill="#F9B277" />
+                  <line x1="8" y1="70" x2="132" y2="70" stroke="#FDE047" stroke-width="1.2" />
+                  <text x="70" y="63" fill="#FDE047" font-size="9" text-anchor="middle" font-weight="bold">d ≈ 10⁻¹⁰ m (1 Å)</text>
+                </svg>
+              </div>
+              <div class="text-xs sm:text-sm space-y-2">
+                <p>• Đường kính nguyên tử khoảng <strong>10<sup>-10</sup> m</strong> (nhỏ nhất là H khoảng 0,53 Å).</p>
+                <p>• Đường kính hạt nhân khoảng <strong>10<sup>-14</sup> m</strong> → nhỏ hơn đường kính nguyên tử khoảng <strong>10.000 lần</strong> (ví như hạt đậu giữa sân vận động).</p>
+                <div class="bg-white/10 p-2.5 rounded-xl border border-white/15 font-mono text-xs">
+                  1 Å = 10<sup>-10</sup> m = 0,1 nm = 100 pm<br>
+                  1 nm = 10<sup>-9</sup> m = 10 Å = 1000 pm
+                </div>
+              </div>
+            </div>
+            <div class="bg-sky-50 p-3.5 rounded-2xl border border-sky-200 text-sm">
+              <p class="font-bold text-sky-900">📐 Công thức tính thể tích nguyên tử (coi như hình cầu bán kính R):</p>
+              <p class="text-center text-base sm:text-lg font-extrabold text-sky-700 my-1.5 bg-white py-2 rounded-xl border border-sky-100">
+                V = (4/3) · π · R<sup>3</sup> &nbsp;(với π ≈ 3,1416)
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-5 shadow-md border border-sky-100 space-y-4">
+            <h4 class="text-lg font-extrabold text-amber-800 flex items-center gap-2">
+              ⚖️ 2. Khối lượng của nguyên tử
+            </h4>
+            <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl p-4 border border-amber-200 space-y-2.5 text-xs sm:text-sm">
+              <p>• Vì khối lượng nguyên tử vô cùng nhỏ nên dùng đơn vị khối lượng nguyên tử <strong>amu</strong> (atomic mass unit).</p>
+              <div class="bg-white p-3 rounded-xl border border-amber-200 font-semibold text-amber-950 space-y-1">
+                <p>🔸 <strong>1 amu</strong> = 1/12 khối lượng 1 nguyên tử đồng vị <sup>12</sup>C</p>
+                <p>🔸 <strong>1 amu ≈ 1,6605 · 10<sup>-27</sup> kg = 1,6605 · 10<sup>-24</sup> g</strong></p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                <div class="bg-white p-3 rounded-xl border border-sky-200">
+                  <p class="font-bold text-sky-900 text-xs uppercase">Khối lượng tuyệt đối (kg, g):</p>
+                  <p class="font-bold text-slate-800 mt-1">m<sub>nt</sub> = Z·m<sub>p</sub> + N·m<sub>n</sub> + Z·m<sub>e</sub></p>
+                  <p class="text-xs text-slate-500 mt-0.5">Hoặc: m (g) ≈ A · 1,6605 · 10<sup>-24</sup></p>
+                </div>
+                <div class="bg-white p-3 rounded-xl border border-emerald-200">
+                  <p class="font-bold text-emerald-900 text-xs uppercase">Khối lượng tương đối (amu):</p>
+                  <p class="font-bold text-slate-800 mt-1">m<sub>nt</sub> (amu) ≈ Z + N = A</p>
+                  <p class="text-xs text-slate-500 mt-0.5">(1p ≈ 1 amu; 1n ≈ 1 amu; bỏ qua m<sub>e</sub>)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 Bài tập tương tác Mục II -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-sky-200 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <h4 class="text-lg font-extrabold text-sky-900">✍️ Luyện tập Mục II: Tính khối lượng (g, kg, amu) và thể tích nguyên tử</h4>
+              <p class="text-xs text-slate-500">Nhập kết quả bằng số (dùng dấu chấm hoặc dấu phẩy cho phần thập phân) rồi nhấn "Kiểm tra".</p>
+            </div>
+            <span class="text-xs font-bold bg-amber-100 text-amber-800 px-3 py-1 rounded-full self-start">6 Bài tập tương tác</span>
+          </div>
+          <div id="b1-m2-exercises" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- MỤC III: ĐIỆN TÍCH HẠT NHÂN VÀ SỐ KHỐI -->
+      <section id="b1-m3" class="b1-section space-y-6">
+        <div class="flex items-center gap-3 border-b-2 border-sky-200 pb-3">
+          <div class="w-10 h-10 rounded-xl bg-sky-600 text-white font-extrabold flex items-center justify-center text-lg shadow">III</div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-sky-900">ĐIỆN TÍCH HẠT NHÂN VÀ SỐ KHỐI</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="bg-white rounded-3xl p-5 shadow-md border border-sky-100 space-y-2">
+            <h4 class="text-base sm:text-lg font-extrabold text-sky-900">⚡ 1. Điện tích hạt nhân & Số hiệu nguyên tử (Z)</h4>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              • Nếu hạt nhân có <strong>Z proton</strong> thì điện tích hạt nhân bằng <strong>+Z</strong> (hay +Z·1,602·10<sup>-19</sup> C).<br>
+              • Số đơn vị điện tích hạt nhân <strong>Z</strong> chính bằng số proton trong hạt nhân.<br>
+              • Vì nguyên tử trung hòa điện nên: <span class="bg-sky-100 text-sky-900 font-extrabold px-2.5 py-0.5 rounded-lg">Số đơn vị ĐTHN (Z) = Số proton (p) = Số electron (e)</span>
+            </p>
+          </div>
+          <div class="bg-white rounded-3xl p-5 shadow-md border border-amber-100 space-y-2">
+            <h4 class="text-base sm:text-lg font-extrabold text-amber-900">🔢 2. Số khối (A)</h4>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              • Số khối (A) của hạt nhân bằng tổng số hạt proton (Z) và tổng số hạt neutron (N) trong hạt nhân của nguyên tử đó:<br>
+              <span class="inline-block mt-1 bg-amber-100 text-amber-950 font-extrabold px-3 py-1 rounded-xl text-base">A = Z + N = p + n</span><br>
+              • Suy ra: Số neutron <strong>N = A - Z</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- 10 Bài tập ngẫu nhiên tìm e, p, n và A -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-sky-200 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+              <h4 class="text-lg font-extrabold text-sky-900">🎲 10 Bài tập ngẫu nhiên: Tìm số hạt e, p, n và số khối A</h4>
+              <p class="text-xs text-slate-500">Điền các giá trị còn thiếu vào ô trống và bấm "Kiểm tra từng câu" hoặc "Chấm cả 10 câu".</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="checkAllB1M3()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow">✅ Chấm cả 10 câu</button>
+              <button onclick="generateB1M3Exercises()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow">🔄 Tạo đề mới ngẫu nhiên</button>
+            </div>
+          </div>
+          <div id="b1-m3-exercises" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- MỤC IV: BÀI TẬP CỦNG CỐ BÀI 1 (45 CÂU) -->
+      <section id="b1-m4" class="b1-section space-y-6">
+        <div class="bg-gradient-to-r from-slate-800 to-sky-900 rounded-3xl p-5 sm:p-6 text-white shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider bg-[#F9B277] text-slate-900 px-3 py-1 rounded-full">Đánh giá năng lực Bài 1</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-2">IV. BÀI TẬP CỦNG CỐ BÀI 1 (45 CÂU HỎI)</h3>
+            <p class="text-sky-200 text-xs sm:text-sm mt-1">Phần 1: 25 câu trắc nghiệm nhiều lựa chọn • Phần 2: 5 câu Đúng/Sai • Phần 3: 15 câu trả lời ngắn.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="gradeQuiz(1)" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm shadow-lg">📝 Nộp bài & Chấm điểm</button>
+            <button onclick="resetQuiz(1)" class="px-5 py-2.5 rounded-xl bg-[#F9B277] hover:bg-amber-400 text-slate-900 font-extrabold text-sm shadow-lg">🔀 Làm lại bài (Trộn đề)</button>
+          </div>
+        </div>
+
+        <!-- Khung nhập thông tin học sinh Bài 1 -->
+        <div id="quiz1-student-box" class="bg-white rounded-3xl p-5 shadow-md border-2 border-sky-200 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h4 class="text-base sm:text-lg font-extrabold text-sky-900 flex items-center gap-2">
+              🧑‍🎓 THÔNG TIN HỌC SINH DỰ THI (BẮT BUỘC TRƯỚC KHI NỘP BÀI)
+            </h4>
+            <span class="text-xs font-bold text-rose-600 bg-rose-50 px-3 py-1 rounded-full border border-rose-200">* Vui lòng điền đầy đủ Họ tên và Lớp</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="quiz1-student-name" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">
+                Họ và tên HS <span class="text-rose-600">*</span>
+              </label>
+              <input id="quiz1-student-name" type="text" placeholder="Ví dụ: Nguyễn Văn An"
+                oninput="clearStudentError(1)"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 transition" />
+            </div>
+            <div>
+              <label for="quiz1-student-class" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">
+                Lớp <span class="text-rose-600">*</span>
+              </label>
+              <input id="quiz1-student-class" type="text" placeholder="Ví dụ: 10A1"
+                oninput="clearStudentError(1)"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 transition" />
+            </div>
+          </div>
+          <div id="quiz1-student-error" class="hidden text-xs sm:text-sm font-bold text-rose-700 bg-rose-50 border border-rose-300 px-4 py-2.5 rounded-xl"></div>
+        </div>
+
+        <div id="quiz1-result-banner" class="hidden bg-white rounded-3xl p-5 border-2 border-emerald-400 shadow-lg"></div>
+        <div id="quiz1-container" class="space-y-8"></div>
+      </section>
+    </div>
+
+    <!-- ==================== BÀI 2: NGUYÊN TỐ HÓA HỌC ==================== -->
+    <div id="lesson-2-view" class="hidden space-y-8">
+      <!-- Banner Bài 2 -->
+      <div class="bg-gradient-to-r from-teal-600 to-emerald-600 rounded-3xl p-5 sm:p-7 text-white shadow-lg flex flex-col md:flex-row items-center justify-between gap-4">
+        <div>
+          <span class="uppercase tracking-wider text-xs font-bold bg-white/20 px-3 py-1 rounded-full">Chương 1 • Cấu tạo nguyên tử</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-2">BÀI 2. NGUYÊN TỐ HÓA HỌC</h2>
+          <p class="text-teal-100 text-sm sm:text-base mt-1">Tìm hiểu nguyên tố hóa học, kí hiệu nguyên tử, đồng vị, phổ khối lượng và nguyên tử khối trung bình.</p>
+        </div>
+        <div class="flex gap-2 flex-wrap justify-center">
+          <span class="bg-white/15 backdrop-blur px-3 py-2 rounded-2xl text-xs font-semibold border border-white/25">⚛️ Mô phỏng kí hiệu & phổ MS</span>
+          <span class="bg-white/15 backdrop-blur px-3 py-2 rounded-2xl text-xs font-semibold border border-white/25">🧮 35 Bài tương tác mục</span>
+          <span class="bg-[#F9B277] text-slate-900 px-3 py-2 rounded-2xl text-xs font-bold shadow">📝 60 Câu củng cố</span>
+        </div>
+      </div>
+
+      <!-- MỤC I: NGUYÊN TỐ HÓA HỌC -->
+      <section id="b2-m1" class="b2-section space-y-6">
+        <div class="flex items-center gap-3 border-b-2 border-teal-200 pb-3">
+          <div class="w-10 h-10 rounded-xl bg-teal-600 text-white font-extrabold flex items-center justify-center text-lg shadow">I</div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-teal-900">NGUYÊN TỐ HÓA HỌC</h3>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-teal-100 grid grid-cols-1 lg:grid-cols-3 gap-5 items-center">
+          <div class="lg:col-span-2 space-y-3">
+            <h4 class="text-lg font-extrabold text-teal-900">📘 Khái niệm nguyên tố hóa học:</h4>
+            <div class="bg-teal-50 border-l-4 border-teal-600 p-4 rounded-r-2xl text-sm sm:text-base text-slate-800 font-medium">
+              <strong>Nguyên tố hóa học</strong> là tập hợp những nguyên tử có <strong>cùng điện tích hạt nhân</strong> (tức là có <strong>cùng số proton</strong> trong hạt nhân).
+            </div>
+            <p class="text-sm text-slate-700">
+              • Các nguyên tử thuộc cùng một nguyên tố hóa học đều có cùng số proton (Z) và cùng số electron (e) ở trạng thái trung hòa nên chúng có <strong>tính chất hóa học giống nhau</strong>.<br>
+              • Hiện nay đã biết <strong>118 nguyên tố hóa học</strong> (trong đó có 94 nguyên tố tồn tại trong tự nhiên và 24 nguyên tố nhân tạo).
+            </p>
+          </div>
+          <div class="bg-gradient-to-br from-teal-900 to-slate-900 text-white p-4 rounded-2xl space-y-2">
+            <p class="text-xs font-bold uppercase text-amber-300">Ví dụ minh họa: Nguyên tố Carbon (Z = 6)</p>
+            <div class="grid grid-cols-3 gap-2 text-center pt-1">
+              <div class="bg-white/10 p-2 rounded-xl border border-white/15">
+                <div class="text-lg font-extrabold text-sky-300"><span class="nuclide"><span class="nuclide-nums"><span>12</span><span>6</span></span><span class="nuclide-sym">C</span></span></div>
+                <div class="text-[11px] text-slate-300 mt-1">6p, 6n, 6e</div>
+              </div>
+              <div class="bg-white/10 p-2 rounded-xl border border-white/15">
+                <div class="text-lg font-extrabold text-sky-300"><span class="nuclide"><span class="nuclide-nums"><span>13</span><span>6</span></span><span class="nuclide-sym">C</span></span></div>
+                <div class="text-[11px] text-slate-300 mt-1">6p, 7n, 6e</div>
+              </div>
+              <div class="bg-white/10 p-2 rounded-xl border border-white/15">
+                <div class="text-lg font-extrabold text-sky-300"><span class="nuclide"><span class="nuclide-nums"><span>14</span><span>6</span></span><span class="nuclide-sym">C</span></span></div>
+                <div class="text-[11px] text-slate-300 mt-1">6p, 8n, 6e</div>
+              </div>
+            </div>
+            <p class="text-xs text-teal-200 pt-1">Cả 3 nguyên tử đều có <strong>6 proton</strong> nên cùng thuộc nguyên tố Carbon!</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-teal-200 space-y-4">
+          <h4 class="text-lg font-extrabold text-teal-900">✍️ Luyện tập tương tác Mục I (5 Câu hỏi nhận diện nguyên tố hóa học)</h4>
+          <div id="b2-m1-exercises" class="space-y-4"></div>
+        </div>
+      </section>
+
+      <!-- MỤC II: KÍ HIỆU NGUYÊN TỬ -->
+      <section id="b2-m2" class="b2-section space-y-6">
+        <div class="flex items-center gap-3 border-b-2 border-teal-200 pb-3">
+          <div class="w-10 h-10 rounded-xl bg-teal-600 text-white font-extrabold flex items-center justify-center text-lg shadow">II</div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-teal-900">KÍ HIỆU NGUYÊN TỬ</h3>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-teal-100 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 bg-sky-50 rounded-2xl p-4 border border-sky-200 flex flex-col items-center">
+            <p class="text-xs font-bold uppercase text-sky-800 mb-2">Hình 2.1. Quy ước kí hiệu nguyên tử</p>
+            <svg viewBox="0 0 280 165" class="w-full max-w-xs">
+              <text x="112" y="72" font-size="30" font-weight="800" fill="#DC2626" text-anchor="end">A</text>
+              <text x="112" y="114" font-size="30" font-weight="800" fill="#0284C7" text-anchor="end">Z</text>
+              <text x="120" y="102" font-size="60" font-weight="800" fill="#0F172A">X</text>
+
+              <line x1="88" y1="56" x2="48" y2="30" stroke="#DC2626" stroke-width="2" />
+              <circle cx="48" cy="30" r="3" fill="#DC2626" />
+              <text x="10" y="22" font-size="13" font-weight="700" fill="#DC2626">Số khối (A = Z + N)</text>
+
+              <line x1="88" y1="112" x2="48" y2="138" stroke="#0284C7" stroke-width="2" />
+              <circle cx="48" cy="138" r="3" fill="#0284C7" />
+              <text x="8" y="154" font-size="13" font-weight="700" fill="#0284C7">Số hiệu nguyên tử (Z = p = e)</text>
+
+              <line x1="162" y1="82" x2="195" y2="82" stroke="#059669" stroke-width="2" />
+              <circle cx="195" cy="82" r="3" fill="#059669" />
+              <text x="200" y="78" font-size="12" font-weight="700" fill="#059669">Kí hiệu</text>
+              <text x="200" y="94" font-size="12" font-weight="700" fill="#059669">nguyên tố</text>
+            </svg>
+            <p class="text-xs text-slate-600 text-center mt-1">Ví dụ minh họa: <span class="nuclide text-base text-teal-900"><span class="nuclide-nums"><span>23</span><span>11</span></span><span class="nuclide-sym">Na</span></span> cho biết nguyên tử Sodium có Z = 11 (11p, 11e), A = 23 → N = 23 - 11 = 12 neutron.</p>
+          </div>
+
+          <div class="lg:col-span-7 bg-gradient-to-br from-slate-900 to-teal-950 text-white rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 class="font-extrabold text-amber-300 text-sm sm:text-base">🧪 Mô phỏng tương tác: Lắp ráp kí hiệu nguyên tử</h4>
+              <span id="builder-name" class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full text-teal-200">Sodium (Z = 11)</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+              <div class="space-y-3">
+                <div>
+                  <div class="flex justify-between text-xs font-bold mb-1">
+                    <span class="text-sky-300">Số proton (Z): <span id="val-z">11</span></span>
+                    <span class="text-slate-400">1 → 20</span>
+                  </div>
+                  <input id="slider-z" type="range" min="1" max="20" value="11" oninput="updateAtomBuilder()" class="w-full accent-sky-400 cursor-pointer" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs font-bold mb-1">
+                    <span class="text-emerald-300">Số neutron (N): <span id="val-n">12</span></span>
+                    <span class="text-slate-400">0 → 24</span>
+                  </div>
+                  <input id="slider-n" type="range" min="0" max="24" value="12" oninput="updateAtomBuilder()" class="w-full accent-emerald-400 cursor-pointer" />
+                </div>
+                <div class="bg-white/10 p-3 rounded-xl text-xs space-y-1">
+                  <p>• Số electron (e) = Z = <strong id="builder-e" class="text-sky-300">11</strong></p>
+                  <p>• Điện tích hạt nhân = <strong id="builder-charge" class="text-rose-300">+11</strong></p>
+                  <p>• Số khối (A = Z + N) = <strong id="builder-a" class="text-amber-300">23</strong></p>
+                </div>
+              </div>
+
+              <div class="bg-white/10 border border-white/20 rounded-2xl p-4 flex flex-col items-center justify-center text-center">
+                <span class="text-xs text-slate-300 mb-1">Kí hiệu nguyên tử tương ứng:</span>
+                <div class="text-5xl font-extrabold text-white my-2">
+                  <span class="nuclide">
+                    <span class="nuclide-nums text-amber-300">
+                      <span id="sym-a">23</span>
+                      <span id="sym-z" class="text-sky-300">11</span>
+                    </span>
+                    <span id="sym-x" class="nuclide-sym">Na</span>
+                  </span>
+                </div>
+                <span id="builder-desc" class="text-xs text-teal-200">11 proton • 12 neutron • 11 electron</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-teal-200 space-y-4">
+          <h4 class="text-lg font-extrabold text-teal-900">✍️ Luyện tập tương tác Mục II (10 Câu hỏi về kí hiệu nguyên tử)</h4>
+          <div id="b2-m2-exercises" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- MỤC III: ĐỒNG VỊ -->
+      <section id="b2-m3" class="b2-section space-y-6">
+        <div class="flex items-center gap-3 border-b-2 border-teal-200 pb-3">
+          <div class="w-10 h-10 rounded-xl bg-teal-600 text-white font-extrabold flex items-center justify-center text-lg shadow">III</div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-teal-900">ĐỒNG VỊ</h3>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-teal-100 space-y-4">
+          <div class="bg-teal-50 border-l-4 border-teal-600 p-4 rounded-r-2xl text-sm sm:text-base text-slate-800">
+            <strong>Khái niệm đồng vị:</strong> Các đồng vị của cùng một nguyên tố hóa học là những nguyên tử có <strong>cùng số proton (cùng Z)</strong> nhưng <strong>khác nhau về số neutron (khác N)</strong>, do đó số khối A của chúng khác nhau.
+          </div>
+
+          <div>
+            <p class="font-bold text-teal-900 text-sm mb-3">🔬 Ví dụ minh họa: 3 đồng vị của nguyên tố Hydrogen (Z = 1)</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="bg-sky-50 rounded-2xl p-4 border border-sky-200 text-center space-y-1">
+                <div class="text-2xl font-extrabold text-sky-900"><span class="nuclide"><span class="nuclide-nums"><span>1</span><span>1</span></span><span class="nuclide-sym">H</span></span> (Protium)</div>
+                <p class="text-xs font-semibold text-slate-600">1 proton • <strong>0 neutron</strong> • 1 electron</p>
+                <p class="text-xs text-sky-700 font-bold">Chiếm 99,984% trong tự nhiên</p>
+              </div>
+              <div class="bg-indigo-50 rounded-2xl p-4 border border-indigo-200 text-center space-y-1">
+                <div class="text-2xl font-extrabold text-indigo-900"><span class="nuclide"><span class="nuclide-nums"><span>2</span><span>1</span></span><span class="nuclide-sym">H</span></span> (Deuterium, D)</div>
+                <p class="text-xs font-semibold text-slate-600">1 proton • <strong>1 neutron</strong> • 1 electron</p>
+                <p class="text-xs text-indigo-700 font-bold">Chiếm 0,016% (tạo nước nặng D<sub>2</sub>O)</p>
+              </div>
+              <div class="bg-purple-50 rounded-2xl p-4 border border-purple-200 text-center space-y-1">
+                <div class="text-2xl font-extrabold text-purple-900"><span class="nuclide"><span class="nuclide-nums"><span>3</span><span>1</span></span><span class="nuclide-sym">H</span></span> (Tritium, T)</div>
+                <p class="text-xs font-semibold text-slate-600">1 proton • <strong>2 neutron</strong> • 1 electron</p>
+                <p class="text-xs text-purple-700 font-bold">Đồng vị phóng xạ, kém bền</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-teal-200 space-y-4">
+          <h4 class="text-lg font-extrabold text-teal-900">✍️ Luyện tập tương tác Mục III (10 Câu hỏi về đồng vị)</h4>
+          <div id="b2-m3-exercises" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- MỤC IV: NGUYÊN TỬ KHỐI & NGUYÊN TỬ KHỐI TRUNG BÌNH -->
+      <section id="b2-m4" class="b2-section space-y-6">
+        <div class="flex items-center gap-3 border-b-2 border-teal-200 pb-3">
+          <div class="w-10 h-10 rounded-xl bg-teal-600 text-white font-extrabold flex items-center justify-center text-lg shadow">IV</div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-teal-900">NGUYÊN TỬ KHỐI VÀ NGUYÊN TỬ KHỐI TRUNG BÌNH</h3>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white rounded-3xl p-5 shadow-md border border-teal-100 space-y-3">
+            <h4 class="text-lg font-extrabold text-teal-900">1. Nguyên tử khối</h4>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              • <strong>Nguyên tử khối</strong> của một nguyên tử cho biết khối lượng của nguyên tử đó nặng gấp bao nhiêu lần đơn vị khối lượng nguyên tử (<strong>1 amu</strong>).<br>
+              • Vì m<sub>p</sub> ≈ 1 amu, m<sub>n</sub> ≈ 1 amu và m<sub>e</sub> rất nhỏ nên <strong>nguyên tử khối có giá trị xấp xỉ bằng số khối (A)</strong>.<br>
+              • <em>Ví dụ:</em> Nguyên tử <span class="nuclide"><span class="nuclide-nums"><span>31</span><span>15</span></span><span class="nuclide-sym">P</span></span> có 15p và 16n → số khối A = 31 → nguyên tử khối của P xấp xỉ 31.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-3xl p-5 shadow-md border border-amber-100 space-y-3">
+            <h4 class="text-lg font-extrabold text-amber-900">2. Nguyên tử khối trung bình (<span style="text-decoration: overline;">A</span>)</h4>
+            <p class="text-sm text-slate-700">
+              Hầu hết các nguyên tố hóa học là hỗn hợp của nhiều đồng vị với tỉ lệ phần trăm số nguyên tử xác định. Nguyên tử khối trung bình được tính theo công thức:
+            </p>
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-center font-extrabold text-amber-950 text-base sm:text-lg">
+              <span style="text-decoration: overline;">A</span> = <span class="inline-block align-middle text-center"><span class="border-b-2 border-slate-800 px-2 block">(X · a) + (Y · b) + ...</span><span class="block">100</span></span>
+            </div>
+            <p class="text-xs text-slate-600">Trong đó: X, Y,... là nguyên tử khối (hoặc số khối) của các đồng vị; a, b,... là tỉ lệ % số nguyên tử của các đồng vị tương ứng (a + b + ... = 100%).</p>
+          </div>
+        </div>
+
+        <!-- Ví dụ hướng dẫn giải chi tiết Hình 2.3: Phổ khối lượng của Chlorine -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-sky-200 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 bg-slate-50 rounded-2xl p-4 border border-slate-200">
+            <p class="text-xs font-bold text-center text-slate-700 mb-2">Hình 2.3. Phổ khối lượng (MS) của Chlorine</p>
+            <svg viewBox="0 0 320 210" class="w-full">
+              <line x1="45" y1="15" x2="45" y2="170" stroke="#1E293B" stroke-width="2" />
+              <line x1="45" y1="170" x2="295" y2="170" stroke="#1E293B" stroke-width="2" />
+              <text x="14" y="95" font-size="10" font-weight="700" fill="#334155" transform="rotate(-90 14 95)" text-anchor="middle">Tỉ lệ % số nguyên tử</text>
+              <text x="38" y="24" font-size="9" text-anchor="end">100</text>
+              <text x="38" y="60" font-size="9" text-anchor="end">75</text>
+              <text x="38" y="96" font-size="9" text-anchor="end">50</text>
+              <text x="38" y="133" font-size="9" text-anchor="end">25</text>
+              <text x="38" y="173" font-size="9" text-anchor="end">0</text>
+              <text x="85" y="185" font-size="9" text-anchor="middle">10</text>
+              <text x="125" y="185" font-size="9" text-anchor="middle">20</text>
+              <text x="165" y="185" font-size="9" text-anchor="middle">30</text>
+              <text x="205" y="185" font-size="9" text-anchor="middle">40</text>
+              <text x="245" y="185" font-size="9" text-anchor="middle">50</text>
+              <text x="285" y="200" font-size="10" font-weight="700" text-anchor="end">Số khối (m/z)</text>
+              <line x1="185" y1="170" x2="185" y2="56" stroke="#0284C7" stroke-width="4" />
+              <text x="185" y="48" font-size="10" font-weight="800" fill="#0284C7" text-anchor="middle">³⁵Cl (75,77%)</text>
+              <line x1="193" y1="170" x2="193" y2="134" stroke="#EA580C" stroke-width="4" />
+              <text x="234" y="128" font-size="10" font-weight="800" fill="#EA580C" text-anchor="middle">³⁷Cl (24,23%)</text>
+            </svg>
+          </div>
+
+          <div class="lg:col-span-7 space-y-2.5 text-sm">
+            <span class="text-xs font-bold uppercase bg-sky-100 text-sky-900 px-3 py-1 rounded-full">Ví dụ hướng dẫn giải chi tiết</span>
+            <h4 class="text-base sm:text-lg font-extrabold text-slate-900">Tính nguyên tử khối trung bình của Chlorine dựa vào phổ khối lượng (Hình 2.3):</h4>
+            <p class="text-slate-700">Từ phổ khối lượng của Chlorine ta xác định được 2 đồng vị bền là <span class="nuclide"><span class="nuclide-nums"><span>35</span><span>17</span></span><span class="nuclide-sym">Cl</span></span> chiếm <strong>75,77%</strong> và <span class="nuclide"><span class="nuclide-nums"><span>37</span><span>17</span></span><span class="nuclide-sym">Cl</span></span> chiếm <strong>24,23%</strong> số nguyên tử.</p>
+            <div class="bg-emerald-50 border border-emerald-200 p-3.5 rounded-2xl font-semibold text-emerald-950">
+              <span style="text-decoration: overline;">A</span><sub>Cl</sub> = <span class="inline-block align-middle text-center"><span class="border-b border-emerald-800 px-2 block">(35 · 75,77) + (37 · 24,23)</span><span class="block">100</span></span> = <strong>35,4846 ≈ 35,48</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10 Bài tập tương tác ngẫu nhiên Mục IV -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-teal-200 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+              <h4 class="text-lg font-extrabold text-teal-900">🎲 10 Bài tập tương tác Mục IV: Đọc phổ MS, tính <span style="text-decoration: overline;">A</span>, % đồng vị & % hợp chất</h4>
+              <p class="text-xs text-slate-500">Số liệu trong mỗi bài được sinh ngẫu nhiên. Nhập đáp án số và nhấn "Kiểm tra" để xem lời giải chi tiết.</p>
+            </div>
+            <button onclick="generateB2M4Exercises()" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-bold shadow self-start">🔄 Đổi bộ số liệu mới</button>
+          </div>
+          <div id="b2-m4-exercises" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- MỤC V: BÀI TẬP CỦNG CỐ BÀI 2 (60 CÂU) -->
+      <section id="b2-m5" class="b2-section space-y-6">
+        <div class="bg-gradient-to-r from-slate-800 to-teal-900 rounded-3xl p-5 sm:p-6 text-white shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider bg-[#F9B277] text-slate-900 px-3 py-1 rounded-full">Đánh giá năng lực Bài 2</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-2">V. BÀI TẬP CỦNG CỐ BÀI 2 (60 CÂU HỎI)</h3>
+            <p class="text-teal-200 text-xs sm:text-sm mt-1">Phần 1: 30 câu trắc nghiệm nhiều lựa chọn • Phần 2: 10 câu Đúng/Sai • Phần 3: 20 câu trả lời ngắn.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="gradeQuiz(2)" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm shadow-lg">📝 Nộp bài & Chấm điểm</button>
+            <button onclick="resetQuiz(2)" class="px-5 py-2.5 rounded-xl bg-[#F9B277] hover:bg-amber-400 text-slate-900 font-extrabold text-sm shadow-lg">🔀 Làm lại bài (Trộn đề)</button>
+          </div>
+        </div>
+
+        <!-- Khung nhập thông tin học sinh Bài 2 -->
+        <div id="quiz2-student-box" class="bg-white rounded-3xl p-5 shadow-md border-2 border-teal-200 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h4 class="text-base sm:text-lg font-extrabold text-teal-900 flex items-center gap-2">
+              🧑‍🎓 THÔNG TIN HỌC SINH DỰ THI (BẮT BUỘC TRƯỚC KHI NỘP BÀI)
+            </h4>
+            <span class="text-xs font-bold text-rose-600 bg-rose-50 px-3 py-1 rounded-full border border-rose-200">* Vui lòng điền đầy đủ Họ tên và Lớp</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="quiz2-student-name" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">
+                Họ và tên HS <span class="text-rose-600">*</span>
+              </label>
+              <input id="quiz2-student-name" type="text" placeholder="Ví dụ: Nguyễn Văn An"
+                oninput="clearStudentError(2)"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500 transition" />
+            </div>
+            <div>
+              <label for="quiz2-student-class" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">
+                Lớp <span class="text-rose-600">*</span>
+              </label>
+              <input id="quiz2-student-class" type="text" placeholder="Ví dụ: 10A1"
+                oninput="clearStudentError(2)"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500 transition" />
+            </div>
+          </div>
+          <div id="quiz2-student-error" class="hidden text-xs sm:text-sm font-bold text-rose-700 bg-rose-50 border border-rose-300 px-4 py-2.5 rounded-xl"></div>
+        </div>
+
+        <div id="quiz2-result-banner" class="hidden bg-white rounded-3xl p-5 border-2 border-emerald-400 shadow-lg"></div>
+        <div id="quiz2-container" class="space-y-8"></div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-[#062B49] text-sky-100 py-5 border-t-4 border-[#F9B277] mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
+      <div class="text-center sm:text-left">
+        <p class="font-extrabold text-white">TRƯỜNG THPT TRẦN QUỐC TOẢN – TỈNH ĐỒNG THÁP</p>
+        <p class="text-sky-300">Tổ Hóa học • Học liệu số tương tác môn Hóa học 10 (Chương trình GDPT 2018)</p>
+      </div>
+      <div class="text-center sm:text-right">
+        <p class="font-bold text-[#F9B277]">Biên soạn & Thiết kế: GV. TRẦN THANH VŨ</p>
+        <p class="text-sky-300 text-xs">Chúc các em học sinh học tập chủ động, sáng tạo và đạt kết quả cao!</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT XỬ LÝ TƯƠNG TÁC & MÔ PHỎNG ==================== -->
+  <script>
+    // Hàm tiện ích tạo kí hiệu nguyên tử A trên Z dưới bên trái X
+    function nuc(A, Z, X) {
+      return `<span class="nuclide"><span class="nuclide-nums"><span>${A}</span><span>${Z}</span></span><span class="nuclide-sym">${X}</span></span>`;
+    }
+
+    // ==================== 1. ĐIỀU HƯỚNG BÀI HỌC & MỤC CON ====================
+    let currentLesson = 1;
+    const subNavItems = {
+      1: [
+        { id: 'b1-m1', label: 'I. Các loại hạt & 3 Mô phỏng 3D 360°' },
+        { id: 'b1-m2', label: 'II. Kích thước & Khối lượng (6 bài tập)' },
+        { id: 'b1-m3', label: 'III. ĐTHN & Số khối (10 bài ngẫu nhiên)' },
+        { id: 'b1-m4', label: 'IV. Bài tập củng cố Bài 1 (45 câu)' }
+      ],
+      2: [
+        { id: 'b2-m1', label: 'I. Nguyên tố hóa học (5 câu)' },
+        { id: 'b2-m2', label: 'II. Kí hiệu nguyên tử (Mô phỏng + 10 câu)' },
+        { id: 'b2-m3', label: 'III. Đồng vị (10 câu)' },
+        { id: 'b2-m4', label: 'IV. Nguyên tử khối TB & Phổ MS (10 bài)' },
+        { id: 'b2-m5', label: 'V. Bài tập củng cố Bài 2 (60 câu)' }
+      ]
+    };
+
+    function renderSubNav() {
+      const container = document.getElementById('subnav-container');
+      const hoverTheme = currentLesson === 1
+        ? 'hover:bg-sky-600 hover:text-white hover:border-sky-600 text-slate-700 bg-white border-slate-200/90'
+        : 'hover:bg-teal-600 hover:text-white hover:border-teal-600 text-slate-700 bg-white border-slate-200/90';
+      container.innerHTML = subNavItems[currentLesson].map(item => `
+        <button onclick="scrollToSection('${item.id}')" class="px-2.5 py-1 rounded-lg ${hoverTheme} border shadow-2xs whitespace-nowrap transition-all cursor-pointer">
+          ${item.label}
+        </button>
+      `).join('');
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        const headerEl = document.querySelector('header');
+        const offset = headerEl ? headerEl.offsetHeight + 12 : 110;
+        const y = el.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    }
+
+    function switchLesson(num) {
+      currentLesson = num;
+      const b1 = document.getElementById('lesson-1-view');
+      const b2 = document.getElementById('lesson-2-view');
+      const btn1 = document.getElementById('btn-tab-b1');
+      const btn2 = document.getElementById('btn-tab-b2');
+
+      if (num === 1) {
+        b1.classList.remove('hidden');
+        b2.classList.add('hidden');
+        btn1.className = 'flex-1 lg:flex-initial px-3.5 py-1.5 rounded-lg font-bold text-xs sm:text-[13px] transition-all bg-[#00AEEF] text-white shadow-sm whitespace-nowrap';
+        btn2.className = 'flex-1 lg:flex-initial px-3.5 py-1.5 rounded-lg font-bold text-xs sm:text-[13px] transition-all text-sky-200 hover:text-white hover:bg-white/10 whitespace-nowrap';
+        resizeAllCanvases();
+      } else {
+        b1.classList.add('hidden');
+        b2.classList.remove('hidden');
+        btn2.className = 'flex-1 lg:flex-initial px-3.5 py-1.5 rounded-lg font-bold text-xs sm:text-[13px] transition-all bg-emerald-500 text-white shadow-sm whitespace-nowrap';
+        btn1.className = 'flex-1 lg:flex-initial px-3.5 py-1.5 rounded-lg font-bold text-xs sm:text-[13px] transition-all text-sky-200 hover:text-white hover:bg-white/10 whitespace-nowrap';
+      }
+      renderSubNav();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== 2. BA MÔ PHỎNG THÍ NGHIỆM BÀI 1 (XOAY 3D 360 ĐỘ + ZOOM 100%) ====================
+    let exp1Running = true, exp1FieldOn = true, exp1Particles = [];
+    let exp2Running = true, exp2Alphas = [], exp2Flashes = [], exp2Stats = { straight: 0, deflected: 0, bounced: 0 };
+    let exp3Running = true, exp3Alphas = [];
+    let activeZoomExp = null;
+
+    const expCameras = {
+      1: { yaw: 0, pitch: 12, autoRotate: false, preset: 0 },
+      2: { yaw: -22, pitch: 24, autoRotate: false, preset: 0 },
+      3: { yaw: 26, pitch: 18, autoRotate: false, preset: 0 }
+    };
+
+    const expMeta = {
+      1: {
+        title: 'Hình 1.1. Thí nghiệm phát hiện electron (J.J. Thomson, 1897)',
+        presets: [
+          { label: 'Ngang chuẩn SGK', yaw: 0, pitch: 10 },
+          { label: 'Góc nghiêng 3D 45°', yaw: 42, pitch: 22 },
+          { label: 'Trực diện màn tròn', yaw: 86, pitch: 6 },
+          { label: 'Nhìn từ trên xuống', yaw: 15, pitch: 68 }
+        ],
+        activeClass: 'bg-sky-600 text-white shadow-sm'
+      },
+      2: {
+        title: 'Hình 1.2. Thí nghiệm bắn phá lá vàng (E. Rutherford, 1911)',
+        presets: [
+          { label: '3D Toàn cảnh', yaw: -22, pitch: 24 },
+          { label: 'Nhìn từ trên xuống', yaw: 0, pitch: 75 },
+          { label: 'Góc ngang 0°', yaw: 0, pitch: 6 },
+          { label: 'Phía sau lá vàng', yaw: 118, pitch: 20 }
+        ],
+        activeClass: 'bg-amber-600 text-white shadow-sm'
+      },
+      3: {
+        title: 'Hình 1.3. Mô phỏng vi mô bắn phá lá vàng bằng hạt α',
+        presets: [
+          { label: '3D Mạng nguyên tử Au', yaw: 26, pitch: 18 },
+          { label: 'Mặt cắt ngang 2D', yaw: 0, pitch: 0 },
+          { label: 'Nhìn từ trên xuống', yaw: 0, pitch: 76 },
+          { label: 'Nhìn dọc chùm tia', yaw: 84, pitch: 14 }
+        ],
+        activeClass: 'bg-purple-600 text-white shadow-sm'
+      }
+    };
+
+    function createProjector(W, H, cam, baseScale = 1, fov = 560) {
+      const radY = (cam.yaw * Math.PI) / 180;
+      const radX = (cam.pitch * Math.PI) / 180;
+      const cosY = Math.cos(radY), sinY = Math.sin(radY);
+      const cosX = Math.cos(radX), sinX = Math.sin(radX);
+      const cx = W / 2, cy = H / 2;
+
+      return function project(x, y, z) {
+        const x1 = x * cosY - z * sinY;
+        const z1 = x * sinY + z * cosY;
+        const y2 = y * cosX - z1 * sinX;
+        const z2 = y * sinX + z1 * cosX;
+
+        const depth = Math.max(120, fov + z2);
+        const factor = (fov / depth) * baseScale;
+        return {
+          x: cx + x1 * factor,
+          y: cy + y2 * factor,
+          z: z2,
+          scale: factor
+        };
+      };
+    }
+
+    function normalizeYaw(deg) {
+      let d = ((deg + 180) % 360 + 360) % 360 - 180;
+      return Math.round(d);
+    }
+
+    function syncCameraUI(expNum) {
+      const cam = expCameras[expNum];
+      const yawDisp = normalizeYaw(cam.yaw);
+      const pitchDisp = Math.round(cam.pitch);
+
+      const readout = document.getElementById(`angle-readout-${expNum}`);
+      if (readout) readout.innerText = `${yawDisp}°, ${pitchDisp}°`;
+
+      const sy = document.getElementById(`slider-yaw-${expNum}`);
+      const sp = document.getElementById(`slider-pitch-${expNum}`);
+      if (sy) sy.value = yawDisp;
+      if (sp) sp.value = pitchDisp;
+
+      const autoBtn = document.getElementById(`btn-auto-${expNum}`);
+      if (autoBtn) {
+        autoBtn.innerText = cam.autoRotate ? '🔄 Tự xoay 360°: BẬT' : '🔄 Tự xoay 360°: TẮT';
+        autoBtn.className = cam.autoRotate
+          ? 'px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-600 text-white shadow-sm'
+          : 'px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-200 text-slate-700 hover:bg-sky-100';
+      }
+
+      if (activeZoomExp === expNum) {
+        const zBadge = document.getElementById('zoom-angle-badge');
+        if (zBadge) zBadge.innerText = `Góc xoay 3D: Ngang ${yawDisp}° | Dọc ${pitchDisp}°`;
+        const zsy = document.getElementById('zoom-slider-yaw');
+        const zsp = document.getElementById('zoom-slider-pitch');
+        if (zsy) zsy.value = yawDisp;
+        if (zsp) zsp.value = pitchDisp;
+      }
+    }
+
+    function setCamFromSlider(expNum, isFromZoom = false) {
+      const cam = expCameras[expNum];
+      cam.autoRotate = false;
+      cam.preset = -1;
+      const sy = document.getElementById(isFromZoom ? 'zoom-slider-yaw' : `slider-yaw-${expNum}`);
+      const sp = document.getElementById(isFromZoom ? 'zoom-slider-pitch' : `slider-pitch-${expNum}`);
+      if (sy) cam.yaw = parseFloat(sy.value);
+      if (sp) cam.pitch = parseFloat(sp.value);
+      updatePresetHighlight(expNum);
+      syncCameraUI(expNum);
+      if (activeZoomExp === expNum) renderZoomControls(expNum);
+    }
+
+    function toggleAutoRotate(expNum) {
+      expCameras[expNum].autoRotate = !expCameras[expNum].autoRotate;
+      syncCameraUI(expNum);
+      if (activeZoomExp === expNum) renderZoomControls(expNum);
+    }
+
+    function updatePresetHighlight(expNum) {
+      const presetIdx = expCameras[expNum].preset;
+      document.querySelectorAll(`.view-btn-${expNum}`).forEach((btn, idx) => {
+        btn.className = idx === presetIdx
+          ? `view-btn-${expNum} px-1.5 py-1 rounded-lg text-[10px] font-bold ${expMeta[expNum].activeClass}`
+          : `view-btn-${expNum} px-1.5 py-1 rounded-lg text-[10px] font-bold bg-white text-slate-700 hover:bg-slate-200`;
+      });
+    }
+
+    function setExpView(expNum, viewIdx) {
+      const preset = expMeta[expNum].presets[viewIdx];
+      if (!preset) return;
+      const cam = expCameras[expNum];
+      cam.yaw = preset.yaw;
+      cam.pitch = preset.pitch;
+      cam.preset = viewIdx;
+      cam.autoRotate = false;
+      updatePresetHighlight(expNum);
+      syncCameraUI(expNum);
+      if (activeZoomExp === expNum) renderZoomControls(expNum);
+    }
+
+    function attach3DDragControls(canvasId, getExpNum) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      let dragging = false;
+      let lastX = 0, lastY = 0;
+
+      function startDrag(clientX, clientY) {
+        dragging = true;
+        lastX = clientX;
+        lastY = clientY;
+        const expNum = getExpNum();
+        if (expNum) {
+          expCameras[expNum].autoRotate = false;
+          expCameras[expNum].preset = -1;
+          updatePresetHighlight(expNum);
+          syncCameraUI(expNum);
+        }
+      }
+
+      function moveDrag(clientX, clientY) {
+        if (!dragging) return;
+        const expNum = getExpNum();
+        if (!expNum) return;
+        const dx = clientX - lastX;
+        const dy = clientY - lastY;
+        lastX = clientX;
+        lastY = clientY;
+        const cam = expCameras[expNum];
+        cam.yaw = normalizeYaw(cam.yaw + dx * 0.65);
+        cam.pitch = Math.max(-82, Math.min(82, cam.pitch + dy * 0.55));
+        syncCameraUI(expNum);
+      }
+
+      function endDrag() {
+        dragging = false;
+      }
+
+      canvas.addEventListener('mousedown', (e) => { startDrag(e.clientX, e.clientY); });
+      window.addEventListener('mousemove', (e) => { moveDrag(e.clientX, e.clientY); });
+      window.addEventListener('mouseup', endDrag);
+
+      canvas.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          e.preventDefault();
+          startDrag(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: false });
+      canvas.addEventListener('touchmove', (e) => {
+        if (dragging && e.touches.length === 1) {
+          e.preventDefault();
+          moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: false });
+      canvas.addEventListener('touchend', endDrag);
+    }
+
+    function openZoomModal(expNum) {
+      activeZoomExp = expNum;
+      const modal = document.getElementById('exp-zoom-modal');
+      modal.classList.remove('hidden');
+      document.getElementById('zoom-modal-title').innerText = expMeta[expNum].title;
+      resizeZoomCanvas();
+      renderZoomControls(expNum);
+      syncCameraUI(expNum);
+    }
+
+    function closeZoomModal() {
+      activeZoomExp = null;
+      document.getElementById('exp-zoom-modal').classList.add('hidden');
+    }
+
+    function resizeZoomCanvas() {
+      const zc = document.getElementById('canvas-zoom');
+      if (zc && zc.parentElement && activeZoomExp) {
+        zc.width = Math.max(300, zc.parentElement.clientWidth - 32);
+        zc.height = Math.min(460, Math.max(320, window.innerHeight * 0.54));
+      }
+    }
+
+    function renderZoomControls(expNum) {
+      const cam = expCameras[expNum];
+      const sliderWrap = document.getElementById('zoom-slider-controls');
+      sliderWrap.innerHTML = `
+        <div class="flex items-center gap-2 flex-1 min-w-[200px]">
+          <span class="text-sky-300 shrink-0">↔️ Xoay ngang 360°:</span>
+          <input id="zoom-slider-yaw" type="range" min="-180" max="180" value="${normalizeYaw(cam.yaw)}" oninput="setCamFromSlider(${expNum}, true)" class="w-full accent-sky-400 cursor-pointer" />
+        </div>
+        <div class="flex items-center gap-2 flex-1 min-w-[200px]">
+          <span class="text-amber-300 shrink-0">↕️ Góc nghiêng dọc:</span>
+          <input id="zoom-slider-pitch" type="range" min="-80" max="80" value="${Math.round(cam.pitch)}" oninput="setCamFromSlider(${expNum}, true)" class="w-full accent-amber-400 cursor-pointer" />
+        </div>
+        <button onclick="toggleAutoRotate(${expNum})" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${cam.autoRotate ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700'}">
+          ${cam.autoRotate ? '🔄 Tự xoay 360°: BẬT' : '🔄 Tự xoay 360°: TẮT'}
+        </button>
+      `;
+
+      const viewWrap = document.getElementById('zoom-view-controls');
+      viewWrap.innerHTML = `<span class="text-xs font-bold text-slate-400 mr-1">🎬 Góc nhanh:</span>` +
+        expMeta[expNum].presets.map((p, idx) => `
+          <button onclick="setExpView(${expNum}, ${idx})"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${idx === cam.preset ? expMeta[expNum].activeClass : 'bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700'}">
+            ${p.label}
+          </button>
+        `).join('');
+
+      const actWrap = document.getElementById('zoom-action-controls');
+      if (expNum === 1) {
+        actWrap.innerHTML = `
+          <button onclick="toggleExp1(); renderZoomControls(1);" class="px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold">${exp1Running ? '⏸ Tạm dừng' : '▶️ Tiếp tục'}</button>
+          <button onclick="resetExp1()" class="px-3.5 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold">🔄 Làm lại</button>
+          <button onclick="toggleFieldExp1(); renderZoomControls(1);" class="px-3.5 py-1.5 rounded-xl ${exp1FieldOn ? 'bg-amber-500' : 'bg-slate-600'} text-white text-xs font-bold">⚡ Điện trường: ${exp1FieldOn ? 'BẬT' : 'TẮT'}</button>
+        `;
+      } else if (expNum === 2) {
+        actWrap.innerHTML = `
+          <button onclick="toggleExp2(); renderZoomControls(2);" class="px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold">${exp2Running ? '⏸ Tạm dừng' : '▶️ Tiếp tục'}</button>
+          <button onclick="resetExp2()" class="px-3.5 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold">🔄 Làm lại</button>
+        `;
+      } else {
+        actWrap.innerHTML = `
+          <button onclick="toggleExp3(); renderZoomControls(3);" class="px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold">${exp3Running ? '⏸ Tạm dừng' : '▶️ Tiếp tục'}</button>
+          <button onclick="resetExp3()" class="px-3.5 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold">🔄 Làm lại</button>
+        `;
+      }
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && activeZoomExp) closeZoomModal();
+    });
+
+    function resizeAllCanvases() {
+      ['canvas-exp1', 'canvas-exp2', 'canvas-exp3'].forEach(id => {
+        const c = document.getElementById(id);
+        if (c && c.parentElement) {
+          const w = c.parentElement.clientWidth - 24;
+          c.width = w > 100 ? w : 340;
+          c.height = 240;
+        }
+      });
+      resizeZoomCanvas();
+    }
+
+    // --- Thí nghiệm 1: Ống tia âm cực Thomson 3D 360° ---
+    function toggleExp1() {
+      exp1Running = !exp1Running;
+      document.getElementById('btn-exp1-play').innerText = exp1Running ? '⏸ Tạm dừng' : '▶️ Tiếp tục';
+    }
+    function toggleFieldExp1() {
+      exp1FieldOn = !exp1FieldOn;
+      exp1Particles = [];
+      const btn = document.getElementById('btn-exp1-field');
+      btn.innerText = exp1FieldOn ? '⚡ Điện trường: BẬT' : '⚡ Điện trường: TẮT';
+      btn.className = exp1FieldOn
+        ? 'px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow'
+        : 'px-3 py-1.5 rounded-xl bg-slate-500 hover:bg-slate-600 text-white text-xs font-bold shadow';
+    }
+    function resetExp1() {
+      exp1Particles = [];
+      exp1Running = true;
+      document.getElementById('btn-exp1-play').innerText = '⏸ Tạm dừng';
+      if (activeZoomExp === 1) renderZoomControls(1);
+    }
+
+    function draw3DRing(ctx, project, xCenter, radius, segs = 28, strokeStyle = 'rgba(56,189,248,0.45)', fillStyle = null, lineWidth = 1.5) {
+      const pts = [];
+      for (let i = 0; i < segs; i++) {
+        const a = (i / segs) * Math.PI * 2;
+        pts.push(project(xCenter, Math.sin(a) * radius, Math.cos(a) * radius));
+      }
+      ctx.beginPath();
+      pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+      ctx.closePath();
+      if (fillStyle) {
+        ctx.fillStyle = fillStyle;
+        ctx.fill();
+      }
+      ctx.strokeStyle = strokeStyle;
+      ctx.lineWidth = lineWidth;
+      ctx.stroke();
+      return pts;
+    }
+
+    function draw3DBoxPlate(ctx, project, x1, x2, y, halfZ, thickness, fillTop, strokeCol, labelText, labelColor) {
+      const y1 = y - thickness / 2, y2 = y + thickness / 2;
+      const topPts = [
+        project(x1, y1, -halfZ),
+        project(x2, y1, -halfZ),
+        project(x2, y1, halfZ),
+        project(x1, y1, halfZ)
+      ];
+      const botPts = [
+        project(x1, y2, -halfZ),
+        project(x2, y2, -halfZ),
+        project(x2, y2, halfZ),
+        project(x1, y2, halfZ)
+      ];
+      ctx.fillStyle = fillTop;
+      ctx.strokeStyle = strokeCol;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      topPts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      for (let i = 0; i < 4; i++) {
+        ctx.beginPath();
+        ctx.moveTo(topPts[i].x, topPts[i].y);
+        ctx.lineTo(botPts[i].x, botPts[i].y);
+        ctx.stroke();
+      }
+      if (labelText) {
+        const lp = project((x1 + x2) / 2, y + (y < 0 ? -12 : 16), 0);
+        ctx.fillStyle = labelColor;
+        ctx.font = 'bold 12px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(labelText, lp.x, lp.y);
+        ctx.textAlign = 'left';
+      }
+    }
+
+    function renderExp1ToCanvas(c, isZoom) {
+      if (!c || c.offsetParent === null) return;
+      const ctx = c.getContext('2d');
+      const W = c.width, H = c.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const baseScale = Math.min(W / 380, H / 230) * (isZoom ? 1.05 : 1);
+      const project = createProjector(W, H, expCameras[1], baseScale, 580);
+
+      const xScreen = -145;
+      const xFlareStart = -42;
+      const xPlate1 = -35;
+      const xPlate2 = 42;
+      const xAnode = 82;
+      const xCathode = 140;
+      const rNeck = 28;
+      const rScreen = 64;
+
+      const ringStations = [
+        { x: xScreen, r: rScreen, fill: 'rgba(250, 204, 21, 0.34)', stroke: '#FDE047', lw: 2 },
+        { x: -110, r: 53, fill: null, stroke: 'rgba(56,189,248,0.28)', lw: 1.2 },
+        { x: -75, r: 40, fill: null, stroke: 'rgba(56,189,248,0.28)', lw: 1.2 },
+        { x: xFlareStart, r: rNeck, fill: null, stroke: 'rgba(56,189,248,0.45)', lw: 1.5 },
+        { x: 20, r: rNeck, fill: null, stroke: 'rgba(56,189,248,0.25)', lw: 1.2 },
+        { x: 85, r: rNeck, fill: null, stroke: 'rgba(56,189,248,0.25)', lw: 1.2 },
+        { x: xCathode + 10, r: rNeck, fill: 'rgba(14,165,233,0.12)', stroke: '#38BDF8', lw: 1.8 }
+      ];
+
+      ringStations.forEach(st => draw3DRing(ctx, project, st.x, st.r, 32, st.stroke, st.fill, st.lw));
+
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+      ctx.lineWidth = 1.6;
+      for (let i = 0; i < 12; i++) {
+        const a = (i / 12) * Math.PI * 2;
+        const sy = Math.sin(a), sz = Math.cos(a);
+        const p1 = project(xScreen, sy * rScreen, sz * rScreen);
+        const p2 = project(xFlareStart, sy * rNeck, sz * rNeck);
+        const p3 = project(xCathode + 10, sy * rNeck, sz * rNeck);
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.lineTo(p3.x, p3.y);
+        ctx.stroke();
+      }
+
+      draw3DRing(ctx, project, xCathode, 14, 20, '#E2E8F0', 'rgba(148,163,184,0.85)', 1.5);
+      draw3DRing(ctx, project, xAnode, 18, 20, '#CBD5E1', 'rgba(203,213,225,0.45)', 1.5);
+      draw3DRing(ctx, project, xAnode, 5, 16, '#0F172A', '#0F172A', 1);
+
+      const lblCat = project(xCathode, -rNeck - 12, 0);
+      const lblAno = project(xAnode, -rNeck - 12, 0);
+      const lblScr = project(xScreen, rScreen + 14, 0);
+      ctx.font = `bold ${isZoom ? 13 : 10.5}px sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#E2E8F0';
+      ctx.fillText('Cực âm (-)', lblCat.x, lblCat.y);
+      ctx.fillText('Cực dương (+)', lblAno.x, lblAno.y);
+      ctx.fillStyle = '#FDE047';
+      ctx.fillText('Màn huỳnh quang', lblScr.x, lblScr.y);
+      ctx.textAlign = 'left';
+
+      const plateY = 34;
+      draw3DBoxPlate(
+        ctx, project, xPlate1, xPlate2, -plateY, 20, 4,
+        exp1FieldOn ? 'rgba(37, 99, 235, 0.7)' : 'rgba(100, 116, 139, 0.5)',
+        exp1FieldOn ? '#60A5FA' : '#94A3B8',
+        'Bản cực (+)', exp1FieldOn ? '#60A5FA' : '#94A3B8'
+      );
+      draw3DBoxPlate(
+        ctx, project, xPlate1, xPlate2, plateY, 20, 4,
+        exp1FieldOn ? 'rgba(22, 163, 74, 0.7)' : 'rgba(100, 116, 139, 0.5)',
+        exp1FieldOn ? '#4ADE80' : '#94A3B8',
+        'Bản cực (–)', exp1FieldOn ? '#4ADE80' : '#94A3B8'
+      );
+
+      const plateLen = xPlate2 - xPlate1;
+      const driftLen = xPlate1 - xScreen;
+      const targetDeflect = exp1FieldOn ? -(rScreen * 0.52) : 0;
+      const accelCoeff = targetDeflect / (plateLen * plateLen + 2 * plateLen * driftLen);
+
+      function getRayY3D(x) {
+        if (x >= xPlate2) return 0;
+        if (x >= xPlate1) {
+          const dx = xPlate2 - x;
+          return accelCoeff * dx * dx;
+        }
+        const yExit = accelCoeff * plateLen * plateLen;
+        const slope = 2 * accelCoeff * plateLen;
+        return yExit + slope * (xPlate1 - x);
+      }
+
+      ctx.strokeStyle = 'rgba(244, 63, 94, 0.65)';
+      ctx.lineWidth = isZoom ? 6 : 4;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      const startPt = project(xCathode, 0, 0);
+      ctx.moveTo(startPt.x, startPt.y);
+      const steps = 32;
+      for (let s = 1; s <= steps; s++) {
+        const sx = xCathode - ((xCathode - xScreen) * s) / steps;
+        const pt = project(sx, getRayY3D(sx), 0);
+        ctx.lineTo(pt.x, pt.y);
+      }
+      ctx.stroke();
+
+      const hitPt = project(xScreen, getRayY3D(xScreen), 0);
+      const glowR = (isZoom ? 15 : 10) * hitPt.scale;
+      const glow = ctx.createRadialGradient(hitPt.x, hitPt.y, 1, hitPt.x, hitPt.y, Math.max(4, glowR));
+      glow.addColorStop(0, '#FFFFFF');
+      glow.addColorStop(0.45, '#FEF08A');
+      glow.addColorStop(1, 'rgba(250, 204, 21, 0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(hitPt.x, hitPt.y, Math.max(4, glowR), 0, Math.PI * 2);
+      ctx.fill();
+
+      exp1Particles.forEach(p => {
+        const px3 = xScreen + p.t * (xCathode - xScreen);
+        const pt = project(px3, getRayY3D(px3), 0);
+        ctx.fillStyle = '#FDA4AF';
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, Math.max(1.8, (isZoom ? 3.5 : 2.6) * pt.scale), 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    function updateExp1State() {
+      if (exp1Running && Math.random() < 0.45) {
+        exp1Particles.push({ t: 1 });
+      }
+      for (let i = exp1Particles.length - 1; i >= 0; i--) {
+        if (exp1Running) exp1Particles[i].t -= 0.015;
+        if (exp1Particles[i].t <= 0) exp1Particles.splice(i, 1);
+      }
+    }
+
+    // --- Thí nghiệm 2: Bắn phá lá vàng Rutherford 3D 360° ---
+    function toggleExp2() {
+      exp2Running = !exp2Running;
+      document.getElementById('btn-exp2-play').innerText = exp2Running ? '⏸ Tạm dừng' : '▶️ Tiếp tục';
+    }
+    function resetExp2() {
+      exp2Alphas = [];
+      exp2Flashes = [];
+      exp2Stats = { straight: 0, deflected: 0, bounced: 0 };
+      exp2Running = true;
+      document.getElementById('btn-exp2-play').innerText = '⏸ Tạm dừng';
+      if (activeZoomExp === 2) renderZoomControls(2);
+    }
+
+    function updateExp2State() {
+      if (exp2Running && Math.random() < 0.36) {
+        const r = Math.random();
+        let angleY = Math.PI;
+        let elevY = (Math.random() - 0.5) * 0.14;
+        let type = 'straight';
+        if (r > 0.76 && r <= 0.93) {
+          type = 'deflected';
+          angleY = Math.PI + (Math.random() > 0.5 ? 1 : -1) * (0.38 + Math.random() * 0.72);
+          elevY = (Math.random() - 0.5) * 0.35;
+        } else if (r > 0.93) {
+          type = 'bounced';
+          angleY = (Math.random() > 0.5 ? 1 : -1) * (0.35 + Math.random() * 0.75);
+          elevY = (Math.random() - 0.5) * 0.35;
+        }
+        exp2Alphas.push({ distFromSource: 0, passed: false, distFromFoil: 0, outAngle: angleY, elevY, type });
+      }
+      for (let i = exp2Alphas.length - 1; i >= 0; i--) {
+        const a = exp2Alphas[i];
+        if (exp2Running) {
+          if (!a.passed) {
+            a.distFromSource += 0.032;
+            if (a.distFromSource >= 1) {
+              a.passed = true;
+              exp2Stats[a.type]++;
+            }
+          } else {
+            a.distFromFoil += 0.035;
+          }
+        }
+        if (a.passed && a.distFromFoil >= 1) {
+          exp2Flashes.push({ angle: a.outAngle, elevY: a.elevY, life: 22 });
+          exp2Alphas.splice(i, 1);
+        }
+      }
+      for (let i = exp2Flashes.length - 1; i >= 0; i--) {
+        if (exp2Running) exp2Flashes[i].life--;
+        if (exp2Flashes[i].life <= 0) exp2Flashes.splice(i, 1);
+      }
+    }
+
+    function renderExp2ToCanvas(c, isZoom) {
+      if (!c || c.offsetParent === null) return;
+      const ctx = c.getContext('2d');
+      const W = c.width, H = c.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const baseScale = Math.min(W / 360, H / 230) * (isZoom ? 1.05 : 1);
+      const project = createProjector(W, H, expCameras[2], baseScale, 560);
+
+      const ringR = 82;
+      const bandH = 34;
+      const boxX = 126;
+
+      const segs = 44;
+      const gapHalf = 0.22;
+      const aStart = gapHalf;
+      const aEnd = Math.PI * 2 - gapHalf;
+      for (let i = 0; i < segs; i++) {
+        const a1 = aStart + ((aEnd - aStart) * i) / segs;
+        const a2 = aStart + ((aEnd - aStart) * (i + 1)) / segs;
+        const p1Top = project(Math.cos(a1) * ringR, -bandH, Math.sin(a1) * ringR);
+        const p2Top = project(Math.cos(a2) * ringR, -bandH, Math.sin(a2) * ringR);
+        const p2Bot = project(Math.cos(a2) * ringR, bandH, Math.sin(a2) * ringR);
+        const p1Bot = project(Math.cos(a1) * ringR, bandH, Math.sin(a1) * ringR);
+
+        ctx.fillStyle = 'rgba(14, 165, 233, 0.20)';
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.65)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(p1Top.x, p1Top.y);
+        ctx.lineTo(p2Top.x, p2Top.y);
+        ctx.lineTo(p2Bot.x, p2Bot.y);
+        ctx.lineTo(p1Bot.x, p1Bot.y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      const fPts = [
+        project(0, -26, -26),
+        project(0, -26, 26),
+        project(0, 26, 26),
+        project(0, 26, -26)
+      ];
+      ctx.fillStyle = 'rgba(250, 204, 21, 0.72)';
+      ctx.strokeStyle = '#FEF08A';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      fPts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      const bx1 = boxX - 18, bx2 = boxX + 18, bh = 18;
+      const boxFaces = [
+        [project(bx1, -bh, -bh), project(bx2, -bh, -bh), project(bx2, -bh, bh), project(bx1, -bh, bh)],
+        [project(bx1, bh, -bh), project(bx2, bh, -bh), project(bx2, bh, bh), project(bx1, bh, bh)],
+        [project(bx1, -bh, -bh), project(bx1, -bh, bh), project(bx1, bh, bh), project(bx1, bh, -bh)],
+        [project(bx2, -bh, -bh), project(bx2, -bh, bh), project(bx2, bh, bh), project(bx2, bh, -bh)]
+      ];
+      boxFaces.forEach(face => {
+        ctx.fillStyle = 'rgba(71, 85, 105, 0.78)';
+        ctx.strokeStyle = '#94A3B8';
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        face.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      });
+
+      const pSrc = project(bx1, 0, 0);
+      const pCen = project(0, 0, 0);
+      ctx.strokeStyle = 'rgba(239, 68, 68, 0.42)';
+      ctx.lineWidth = isZoom ? 6 : 4;
+      ctx.beginPath();
+      ctx.moveTo(pSrc.x, pSrc.y);
+      ctx.lineTo(pCen.x, pCen.y);
+      ctx.stroke();
+
+      ctx.font = `bold ${isZoom ? 12.5 : 10}px sans-serif`;
+      ctx.textAlign = 'center';
+      const lblFoil = project(0, -36, 0);
+      const lblBox = project(boxX, -30, 0);
+      const lblScr = project(-ringR, bandH + 14, 0);
+      ctx.fillStyle = '#FEF08A';
+      ctx.fillText('Lá vàng mỏng', lblFoil.x, lblFoil.y);
+      ctx.fillStyle = '#CBD5E1';
+      ctx.fillText('Nguồn hạt α', lblBox.x, lblBox.y);
+      ctx.fillStyle = '#7DD3FC';
+      ctx.fillText('Màn huỳnh quang 360°', lblScr.x, lblScr.y);
+      ctx.textAlign = 'left';
+
+      exp2Alphas.forEach(a => {
+        let pt;
+        if (!a.passed) {
+          const x3 = bx1 - a.distFromSource * bx1;
+          pt = project(x3, 0, 0);
+        } else {
+          const r3 = a.distFromFoil * ringR;
+          const x3 = Math.cos(a.outAngle) * r3;
+          const z3 = Math.sin(a.outAngle) * r3;
+          const y3 = a.elevY * r3;
+          pt = project(x3, y3, z3);
+        }
+        ctx.fillStyle = a.type === 'bounced' ? '#FDE047' : '#F87171';
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, Math.max(1.8, (isZoom ? 3.8 : 2.8) * pt.scale), 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      exp2Flashes.forEach(f => {
+        const fx3 = Math.cos(f.angle) * (ringR - 1);
+        const fz3 = Math.sin(f.angle) * (ringR - 1);
+        const fy3 = f.elevY * ringR;
+        const pt = project(fx3, fy3, fz3);
+        ctx.fillStyle = `rgba(254, 240, 138, ${f.life / 22})`;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, Math.max(2.5, (isZoom ? 6 : 4.5) * pt.scale), 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      const total = Math.max(1, exp2Stats.straight + exp2Stats.deflected + exp2Stats.bounced);
+      const pS = ((exp2Stats.straight / total) * 100).toFixed(0);
+      const pD = ((exp2Stats.deflected / total) * 100).toFixed(0);
+      const pB = ((exp2Stats.bounced / total) * 100).toFixed(0);
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+      ctx.fillRect(8, 8, isZoom ? 195 : 155, isZoom ? 68 : 54);
+      ctx.fillStyle = '#FDE047';
+      ctx.font = `bold ${isZoom ? 11.5 : 9.5}px sans-serif`;
+      ctx.fillText(`Xuyên thẳng: ${pS}% | Lệch: ${pD}% | Bật lại: ${pB}%`, 14, isZoom ? 28 : 23);
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = `${isZoom ? 10.5 : 8.5}px sans-serif`;
+      ctx.fillText('Xoay 360° để thấy các đốm sáng mọi hướng', 14, isZoom ? 48 : 40);
+    }
+
+    // --- Thí nghiệm 3: Mô phỏng vi mô lá vàng 3D 360° ---
+    function toggleExp3() {
+      exp3Running = !exp3Running;
+      document.getElementById('btn-exp3-play').innerText = exp3Running ? '⏸ Tạm dừng' : '▶️ Tiếp tục';
+    }
+    function resetExp3() {
+      exp3Alphas = [];
+      exp3Running = true;
+      document.getElementById('btn-exp3-play').innerText = '⏸ Tạm dừng';
+      if (activeZoomExp === 3) renderZoomControls(3);
+    }
+
+    const goldAtoms3D = [];
+    [-26, 26].forEach(x => {
+      [-36, 36].forEach(y => {
+        [-36, 36].forEach(z => {
+          goldAtoms3D.push({ x, y, z });
+        });
+      });
+    });
+
+    function updateExp3State() {
+      if (exp3Running && Math.random() < 0.30) {
+        const y0 = (Math.random() - 0.5) * 125;
+        const z0 = (Math.random() - 0.5) * 125;
+        exp3Alphas.push({ x: 145, y: y0, z: z0, vx: -3.2, vy: 0, vz: 0, trail: [] });
+      }
+
+      for (let i = exp3Alphas.length - 1; i >= 0; i--) {
+        const p = exp3Alphas[i];
+        if (exp3Running) {
+          goldAtoms3D.forEach(n => {
+            const dx = p.x - n.x;
+            const dy = p.y - n.y;
+            const dz = p.z - n.z;
+            const d2 = dx * dx + dy * dy + dz * dz;
+            if (d2 < 680 && d2 > 4) {
+              const d = Math.sqrt(d2);
+              const force = 42 / d2;
+              p.vx += (dx / d) * force;
+              p.vy += (dy / d) * force;
+              p.vz += (dz / d) * force;
+            }
+          });
+          p.x += p.vx;
+          p.y += p.vy;
+          p.z += p.vz;
+          p.trail.push({ x: p.x, y: p.y, z: p.z });
+          if (p.trail.length > 18) p.trail.shift();
+        }
+        if (Math.abs(p.x) > 160 || Math.abs(p.y) > 120 || Math.abs(p.z) > 120) {
+          exp3Alphas.splice(i, 1);
+        }
+      }
+    }
+
+    function renderExp3ToCanvas(c, isZoom) {
+      if (!c || c.offsetParent === null) return;
+      const ctx = c.getContext('2d');
+      const W = c.width, H = c.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const baseScale = Math.min(W / 350, H / 230) * (isZoom ? 1.08 : 1);
+      const project = createProjector(W, H, expCameras[3], baseScale, 540);
+
+      const projectedAtoms = goldAtoms3D.map(a => {
+        const pr = project(a.x, a.y, a.z);
+        return { ...a, pr };
+      }).sort((a, b) => b.pr.z - a.pr.z);
+
+      projectedAtoms.forEach(atom => {
+        const { x, y, scale } = atom.pr;
+        const rCloud = Math.max(8, 25 * scale);
+        const rNuc = Math.max(2.5, 4.5 * scale);
+
+        const grad = ctx.createRadialGradient(x - rCloud * 0.25, y - rCloud * 0.25, rNuc, x, y, rCloud);
+        grad.addColorStop(0, 'rgba(253, 224, 71, 0.45)');
+        grad.addColorStop(0.7, 'rgba(234, 179, 8, 0.14)');
+        grad.addColorStop(1, 'rgba(234, 179, 8, 0.03)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(x, y, rCloud, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = 'rgba(250, 204, 21, 0.22)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.ellipse(x, y, rCloud, rCloud * 0.35, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = '#DC2626';
+        ctx.beginPath();
+        ctx.arc(x, y, rNuc, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#FEF08A';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      });
+
+      exp3Alphas.forEach(p => {
+        if (p.trail.length > 1) {
+          ctx.strokeStyle = 'rgba(248, 113, 113, 0.78)';
+          ctx.lineWidth = isZoom ? 2.6 : 2;
+          ctx.beginPath();
+          p.trail.forEach((pt3, idx) => {
+            const pr = project(pt3.x, pt3.y, pt3.z);
+            if (idx === 0) ctx.moveTo(pr.x, pr.y);
+            else ctx.lineTo(pr.x, pr.y);
+          });
+          ctx.stroke();
+        }
+        const head = project(p.x, p.y, p.z);
+        ctx.fillStyle = '#EF4444';
+        ctx.beginPath();
+        ctx.arc(head.x, head.y, Math.max(2, (isZoom ? 4 : 3) * head.scale), 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      ctx.fillStyle = '#FDE047';
+      ctx.font = `bold ${isZoom ? 12 : 9.5}px sans-serif`;
+      ctx.fillText('● Hạt nhân Au (+)   ○ Vỏ electron rỗng   ● Hạt alpha (α)', 12, isZoom ? 24 : 18);
+    }
+
+    function animateExperiments() {
+      [1, 2, 3].forEach(num => {
+        if (expCameras[num].autoRotate) {
+          expCameras[num].yaw = normalizeYaw(expCameras[num].yaw + 0.55);
+          syncCameraUI(num);
+        }
+      });
+
+      updateExp1State();
+      updateExp2State();
+      updateExp3State();
+
+      renderExp1ToCanvas(document.getElementById('canvas-exp1'), false);
+      renderExp2ToCanvas(document.getElementById('canvas-exp2'), false);
+      renderExp3ToCanvas(document.getElementById('canvas-exp3'), false);
+
+      if (activeZoomExp === 1) renderExp1ToCanvas(document.getElementById('canvas-zoom'), true);
+      if (activeZoomExp === 2) renderExp2ToCanvas(document.getElementById('canvas-zoom'), true);
+      if (activeZoomExp === 3) renderExp3ToCanvas(document.getElementById('canvas-zoom'), true);
+
+      requestAnimationFrame(animateExperiments);
+    }
+
+    // ==================== 3. BÀI 1 - MỤC II: 6 BÀI TẬP TƯƠNG TÁC ====================
+    const b1m2Data = [
+      {
+        id: 1,
+        q: `Tính khối lượng (theo đơn vị <strong>amu</strong>) của một nguyên tử Potassium (K) gồm 19 proton, 20 neutron và 19 electron (coi m<sub>p</sub> ≈ m<sub>n</sub> ≈ 1 amu, m<sub>e</sub> ≈ 0,00055 amu, làm tròn đến 2 chữ số thập phân).`,
+        ans: 39.01,
+        tol: 0.05,
+        unit: 'amu',
+        hint: `m<sub>K</sub> = 19·1 + 20·1 + 19·0,00055 = 39,01045 ≈ <strong>39,01 amu</strong> (hoặc xấp xỉ số khối A = 39 amu).`
+      },
+      {
+        id: 2,
+        q: `Biết 1 nguyên tử Nitrogen có 7 proton, 7 neutron và 7 electron. Tính khối lượng tuyệt đối của nguyên tử Nitrogen theo đơn vị <strong>gam (g)</strong> (lấy m<sub>p</sub> = 1,673·10<sup>-24</sup> g; m<sub>n</sub> = 1,675·10<sup>-24</sup> g; m<sub>e</sub> = 9,109·10<sup>-28</sup> g; nhập dạng số thập phân ×10<sup>-23</sup> g, ví dụ: 2.34).`,
+        ans: 2.34,
+        tol: 0.03,
+        unit: '× 10⁻²³ g',
+        hint: `m<sub>N</sub> = 7·1,673·10<sup>-24</sup> + 7·1,675·10<sup>-24</sup> + 7·9,109·10<sup>-28</sup> = 2,344·10<sup>-23</sup> g ≈ <strong>2,34 · 10<sup>-23</sup> g</strong>.`
+      },
+      {
+        id: 3,
+        q: `Một nguyên tử Aluminium (Al) có 13 proton, 14 neutron và 13 electron. Tính khối lượng tuyệt đối của nguyên tử Al theo đơn vị <strong>kg</strong> (lấy 1 amu = 1,6605·10<sup>-27</sup> kg; nhập phần hệ số trước 10<sup>-26</sup> kg, làm tròn 2 chữ số thập phân).`,
+        ans: 4.48,
+        tol: 0.04,
+        unit: '× 10⁻²⁶ kg',
+        hint: `Số khối A = 13 + 14 = 27 → m<sub>Al</sub> ≈ 27 · 1,6605 · 10<sup>-27</sup> = 4,483 · 10<sup>-26</sup> kg ≈ <strong>4,48 · 10<sup>-26</sup> kg</strong>.`
+      },
+      {
+        id: 4,
+        q: `Nguyên tử Calcium (Ca) có khối lượng bằng 40 amu. Hãy đổi khối lượng của 1 nguyên tử Ca ra đơn vị <strong>gam (g)</strong> (biết 1 amu = 1,6605·10<sup>-24</sup> g; nhập hệ số trước 10<sup>-23</sup> g, làm tròn 2 chữ số thập phân).`,
+        ans: 6.64,
+        tol: 0.04,
+        unit: '× 10⁻²³ g',
+        hint: `m<sub>Ca</sub> = 40 · 1,6605 · 10<sup>-24</sup> = 6,642 · 10<sup>-23</sup> g ≈ <strong>6,64 · 10<sup>-23</sup> g</strong>.`
+      },
+      {
+        id: 5,
+        q: `Một nguyên tử X có khối lượng tuyệt đối bằng 5,3136 · 10<sup>-26</sup> kg. Tính khối lượng của nguyên tử X theo đơn vị <strong>amu</strong> (lấy 1 amu = 1,6605·10<sup>-27</sup> kg).`,
+        ans: 32,
+        tol: 0.1,
+        unit: 'amu',
+        hint: `m<sub>X</sub> (amu) = (5,3136 · 10<sup>-26</sup>) / (1,6605 · 10<sup>-27</sup>) = <strong>32 amu</strong> (nguyên tố Sulfur, S).`
+      },
+      {
+        id: 6,
+        q: `Nguyên tử Hydrogen (H) có bán kính R = 0,53 Å (1 Å = 10<sup>-8</sup> cm). Coi nguyên tử có dạng hình cầu, tính <strong>thể tích</strong> của một nguyên tử Hydrogen theo đơn vị <strong>cm<sup>3</sup></strong> (nhập hệ số trước 10<sup>-25</sup> cm<sup>3</sup>, làm tròn 2 chữ số thập phân, lấy π = 3,1416).`,
+        ans: 6.24,
+        tol: 0.05,
+        unit: '× 10⁻²⁵ cm³',
+        hint: `R = 0,53 · 10<sup>-8</sup> cm. Thể tích V = (4/3)·π·R<sup>3</sup> = (4/3)·3,1416·(0,53·10<sup>-8</sup>)<sup>3</sup> ≈ <strong>6,24 · 10<sup>-25</sup> cm<sup>3</sup></strong>.`
+      }
+    ];
+
+    function renderB1M2Exercises() {
+      const container = document.getElementById('b1-m2-exercises');
+      container.innerHTML = b1m2Data.map(item => `
+        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 flex flex-col justify-between space-y-3">
+          <p class="text-sm text-slate-800"><span class="font-extrabold text-sky-700">Bài ${item.id}:</span> ${item.q}</p>
+          <div class="flex items-center gap-2">
+            <input id="b1m2-inp-${item.id}" type="text" placeholder="Nhập đáp án..." class="w-36 px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-sm font-bold focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <span class="text-xs font-bold text-slate-600">${item.unit}</span>
+            <button onclick="checkB1M2(${item.id})" class="ml-auto px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow">Kiểm tra</button>
+          </div>
+          <div id="b1m2-fb-${item.id}" class="hidden text-xs p-3 rounded-xl"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkB1M2(id) {
+      const item = b1m2Data.find(x => x.id === id);
+      const raw = document.getElementById(`b1m2-inp-${id}`).value.trim().replace(',', '.');
+      const fb = document.getElementById(`b1m2-fb-${id}`);
+      const val = parseFloat(raw);
+      fb.classList.remove('hidden');
+      if (isNaN(val)) {
+        fb.className = 'text-xs p-3 rounded-xl bg-amber-100 text-amber-900 border border-amber-300';
+        fb.innerHTML = '⚠️ Vui lòng nhập một giá trị số hợp lệ!';
+        return;
+      }
+      if (Math.abs(val - item.ans) <= item.tol) {
+        fb.className = 'text-xs p-3 rounded-xl bg-emerald-100 text-emerald-900 border border-emerald-300';
+        fb.innerHTML = `✅ <strong>Chính xác!</strong> Đáp án: <strong>${item.ans} ${item.unit}</strong>.<br>💡 <em>Giải thích:</em> ${item.hint}`;
+      } else {
+        fb.className = 'text-xs p-3 rounded-xl bg-rose-100 text-rose-900 border border-rose-300';
+        fb.innerHTML = `❌ <strong>Chưa đúng!</strong> Bạn nhập ${val}, đáp án đúng là <strong>${item.ans} ${item.unit}</strong>.<br>💡 <em>Hướng dẫn:</em> ${item.hint}`;
+      }
+    }
+
+    // ==================== 4. BÀI 1 - MỤC III: 10 BÀI TẬP NGẪU NHIÊN TÌM e, p, n, A ====================
+    const elementsPool = [
+      { sym: 'He', name: 'Helium', Z: 2, N: 2 },
+      { sym: 'Li', name: 'Lithium', Z: 3, N: 4 },
+      { sym: 'Be', name: 'Beryllium', Z: 4, N: 5 },
+      { sym: 'B', name: 'Boron', Z: 5, N: 6 },
+      { sym: 'C', name: 'Carbon', Z: 6, N: 6 },
+      { sym: 'N', name: 'Nitrogen', Z: 7, N: 7 },
+      { sym: 'O', name: 'Oxygen', Z: 8, N: 8 },
+      { sym: 'F', name: 'Fluorine', Z: 9, N: 10 },
+      { sym: 'Ne', name: 'Neon', Z: 10, N: 10 },
+      { sym: 'Na', name: 'Sodium', Z: 11, N: 12 },
+      { sym: 'Mg', name: 'Magnesium', Z: 12, N: 12 },
+      { sym: 'Al', name: 'Aluminium', Z: 13, N: 14 },
+      { sym: 'Si', name: 'Silicon', Z: 14, N: 14 },
+      { sym: 'P', name: 'Phosphorus', Z: 15, N: 16 },
+      { sym: 'S', name: 'Sulfur', Z: 16, N: 16 },
+      { sym: 'Cl', name: 'Chlorine', Z: 17, N: 18 },
+      { sym: 'Ar', name: 'Argon', Z: 18, N: 22 },
+      { sym: 'K', name: 'Potassium', Z: 19, N: 20 },
+      { sym: 'Ca', name: 'Calcium', Z: 20, N: 20 },
+      { sym: 'Fe', name: 'Iron', Z: 26, N: 30 }
+    ];
+
+    let b1m3List = [];
+
+    function generateB1M3Exercises() {
+      const shuffled = [...elementsPool].sort(() => Math.random() - 0.5).slice(0, 10);
+      b1m3List = shuffled.map((el, idx) => {
+        const A = el.Z + el.N;
+        const mode = idx % 4;
+        let givenText = '';
+        if (mode === 0) givenText = `Nguyên tử <strong>${el.name} (${el.sym})</strong> có số hiệu nguyên tử <strong>Z = ${el.Z}</strong> và số khối <strong>A = ${A}</strong>.`;
+        if (mode === 1) givenText = `Nguyên tử <strong>${el.name} (${el.sym})</strong> có <strong>${el.Z} proton</strong> và <strong>${el.N} neutron</strong>.`;
+        if (mode === 2) givenText = `Nguyên tử <strong>${el.name} (${el.sym})</strong> có <strong>${el.Z} electron</strong> và số khối <strong>A = ${A}</strong>.`;
+        if (mode === 3) givenText = `Nguyên tử <strong>${el.name} (${el.sym})</strong> có điện tích hạt nhân <strong>+${el.Z}</strong> và <strong>${el.N} neutron</strong>.`;
+        return { idx: idx + 1, el, p: el.Z, e: el.Z, n: el.N, A, givenText };
+      });
+
+      const container = document.getElementById('b1-m3-exercises');
+      container.innerHTML = b1m3List.map(item => `
+        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-3">
+          <p class="text-sm text-slate-800"><span class="font-extrabold text-sky-700">Câu ${item.idx}:</span> ${item.givenText}</p>
+          <div class="grid grid-cols-4 gap-2 text-center">
+            <div>
+              <label class="block text-[11px] font-bold text-rose-700">Số p</label>
+              <input id="m3-p-${item.idx}" type="number" class="w-full mt-0.5 px-2 py-1.5 rounded-xl border border-slate-300 bg-white text-center font-bold text-sm" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-sky-700">Số e</label>
+              <input id="m3-e-${item.idx}" type="number" class="w-full mt-0.5 px-2 py-1.5 rounded-xl border border-slate-300 bg-white text-center font-bold text-sm" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700">Số n</label>
+              <input id="m3-n-${item.idx}" type="number" class="w-full mt-0.5 px-2 py-1.5 rounded-xl border border-slate-300 bg-white text-center font-bold text-sm" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-amber-700">Số khối A</label>
+              <input id="m3-a-${item.idx}" type="number" class="w-full mt-0.5 px-2 py-1.5 rounded-xl border border-slate-300 bg-white text-center font-bold text-sm" />
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button onclick="checkB1M3(${item.idx})" class="px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow">Kiểm tra câu ${item.idx}</button>
+          </div>
+          <div id="m3-fb-${item.idx}" class="hidden text-xs p-3 rounded-xl"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkB1M3(idx) {
+      const item = b1m3List.find(x => x.idx === idx);
+      const vp = parseInt(document.getElementById(`m3-p-${idx}`).value);
+      const ve = parseInt(document.getElementById(`m3-e-${idx}`).value);
+      const vn = parseInt(document.getElementById(`m3-n-${idx}`).value);
+      const va = parseInt(document.getElementById(`m3-a-${idx}`).value);
+      const fb = document.getElementById(`m3-fb-${idx}`);
+      fb.classList.remove('hidden');
+
+      const ok = (vp === item.p && ve === item.e && vn === item.n && va === item.A);
+      const exp = `Vì nguyên tử trung hòa điện nên <strong>p = e = Z = ${item.p}</strong>; số neutron <strong>n = A - Z = ${item.n}</strong>; số khối <strong>A = p + n = ${item.p} + ${item.n} = ${item.A}</strong>.`;
+      if (ok) {
+        fb.className = 'text-xs p-3 rounded-xl bg-emerald-100 text-emerald-900 border border-emerald-300';
+        fb.innerHTML = `✅ <strong>Xuất sắc!</strong> p = ${item.p}, e = ${item.e}, n = ${item.n}, A = ${item.A}.<br>💡 <em>Giải thích:</em> ${exp}`;
+      } else {
+        fb.className = 'text-xs p-3 rounded-xl bg-rose-100 text-rose-900 border border-rose-300';
+        fb.innerHTML = `❌ <strong>Chưa chính xác!</strong> Đáp án đúng là: <strong>p = ${item.p}, e = ${item.e}, n = ${item.n}, A = ${item.A}</strong>.<br>💡 <em>Giải thích:</em> ${exp}`;
+      }
+    }
+
+    function checkAllB1M3() {
+      b1m3List.forEach(item => checkB1M3(item.idx));
+    }
+
+    // ==================== 5. BÀI 2 - MỤC I, II, III: CÁC BÀI TẬP TƯƠNG TÁC ====================
+    const b2m1Questions = [
+      {
+        q: `<strong>Câu 1 (GV):</strong> Cho các nguyên tử sau: B (Z = 8, A = 16), D (Z = 9, A = 19), E (Z = 8, A = 18), G (Z = 7, A = 15). Các nguyên tử thuộc cùng một nguyên tố hóa học là:`,
+        opts: ['B và D.', 'B và E.', 'D và E.', 'D và G.'],
+        ans: 1,
+        exp: 'Nguyên tố hóa học là tập hợp những nguyên tử có cùng số proton (cùng Z). Hai nguyên tử B và E đều có Z = 8 nên thuộc cùng một nguyên tố hóa học (Oxygen).'
+      },
+      {
+        q: `<strong>Câu 2 (GV):</strong> Cho các nguyên tử sau: ${nuc(5,2,'X')}, ${nuc(7,3,'Y')}, ${nuc(9,4,'Z')}, ${nuc(11,5,'M')}, ${nuc(12,5,'T')}. Những nguyên tử đồng vị (cùng một nguyên tố hóa học) của nhau là:`,
+        opts: ['X và T.', 'Y và Z.', 'M và T.', 'Y và M.'],
+        ans: 2,
+        exp: `Hai nguyên tử ${nuc(11,5,'M')} và ${nuc(12,5,'T')} đều có cùng số proton Z = 5 (cùng nguyên tố Boron) nhưng khác số neutron (6 và 7) nên là đồng vị của nhau.`
+      },
+      {
+        q: `<strong>Câu 3:</strong> Yếu tố nào sau đây quyết định tính chất hóa học đặc trưng của một nguyên tố hóa học?`,
+        opts: ['Số khối A.', 'Số neutron N.', 'Điện tích hạt nhân (số proton Z).', 'Khối lượng nguyên tử.'],
+        ans: 2,
+        exp: 'Các nguyên tử thuộc cùng nguyên tố hóa học có cùng số proton Z (và cùng số electron ở vỏ nguyên tử) nên có tính chất hóa học giống nhau.'
+      },
+      {
+        q: `<strong>Câu 4:</strong> Cho các nguyên tử sau: ${nuc(14,6,'X')}, ${nuc(14,7,'Y')}, ${nuc(15,7,'Z')}, ${nuc(16,8,'T')}. Có bao nhiêu nguyên tố hóa học trong các nguyên tử trên?`,
+        opts: ['1', '2', '3', '4'],
+        ans: 2,
+        exp: 'Có 3 giá trị số hiệu nguyên tử khác nhau là Z = 6 (X), Z = 7 (Y và Z cùng nguyên tố Nitrogen), Z = 8 (T) → Có 3 nguyên tố hóa học.'
+      },
+      {
+        q: `<strong>Câu 5:</strong> Phát biểu nào sau đây <strong>không đúng</strong> về nguyên tố hóa học?`,
+        opts: [
+          'Nguyên tố hóa học là tập hợp những nguyên tử có cùng điện tích hạt nhân.',
+          'Hiện nay loài người đã biết 118 nguyên tố hóa học.',
+          'Các nguyên tử của cùng một nguyên tố hóa học luôn có cùng số neutron.',
+          'Trong hạt nhân nguyên tử, số đơn vị điện tích hạt nhân bằng số proton.'
+        ],
+        ans: 2,
+        exp: 'Các nguyên tử thuộc cùng một nguyên tố hóa học có cùng số proton (Z), nhưng số neutron (N) có thể khác nhau (các đồng vị).'
+      }
+    ];
+
+    const b2m2Questions = [
+      {
+        q: `<strong>Câu 1 (GV):</strong> Nguyên tử Li có 3 proton, 4 neutron. Nguyên tử Li có kí hiệu là:`,
+        opts: [nuc(3,7,'Li'), nuc(7,3,'Li'), nuc(4,3,'Li'), nuc(3,4,'Li')],
+        ans: 1,
+        exp: `Số hiệu nguyên tử Z = p = 3 (viết dưới), số khối A = p + n = 3 + 4 = 7 (viết trên) → Kí hiệu đúng là ${nuc(7,3,'Li')}.`
+      },
+      {
+        q: `<strong>Câu 2 (GV):</strong> Một nguyên tử X gồm 16 proton, 16 electron và 16 neutron. Nguyên tử X có kí hiệu là:`,
+        opts: [nuc(16,48,'X'), nuc(16,32,'X'), nuc(32,16,'X'), nuc(48,16,'X')],
+        ans: 2,
+        exp: `Z = p = 16; số khối A = p + n = 16 + 16 = 32 → Kí hiệu nguyên tử là ${nuc(32,16,'X')}.`
+      },
+      {
+        q: `<strong>Câu 3:</strong> Kí hiệu nguyên tử ${nuc(27,13,'Al')} cho biết thông tin nào sau đây là <strong>sai</strong>?`,
+        opts: ['Số hiệu nguyên tử Z = 13.', 'Số khối A = 27.', 'Số hạt neutron bằng 13.', 'Số hạt electron bằng 13.'],
+        ans: 2,
+        exp: 'Từ kí hiệu nguyên tử có Z = 13 (p = e = 13) và A = 27 → Số hạt neutron N = A - Z = 27 - 13 = 14 (không phải 13).'
+      },
+      {
+        q: `<strong>Câu 4:</strong> Nguyên tử Potassium có Z = 19 và số neutron là 20. Kí hiệu của nguyên tử Potassium là:`,
+        opts: [nuc(19,39,'K'), nuc(39,19,'K'), nuc(20,19,'K'), nuc(39,20,'K')],
+        ans: 1,
+        exp: `Z = 19, A = 19 + 20 = 39 → Kí hiệu nguyên tử là ${nuc(39,19,'K')}.`
+      },
+      {
+        q: `<strong>Câu 5:</strong> Hạt nhân của nguyên tử ${nuc(56,26,'Fe')} có thành phần hạt gồm:`,
+        opts: ['26 proton và 56 neutron.', '26 proton và 30 neutron.', '30 proton và 26 neutron.', '26 proton, 30 neutron và 26 electron.'],
+        ans: 1,
+        exp: 'Hạt nhân chỉ chứa proton và neutron (electron ở lớp vỏ). Số proton Z = 26, số neutron N = 56 - 26 = 30.'
+      },
+      {
+        q: `<strong>Câu 6:</strong> Tổng số hạt cơ bản (p, n, e) trong nguyên tử ${nuc(23,11,'Na')} là:`,
+        opts: ['23', '34', '35', '11'],
+        ans: 1,
+        exp: 'Nguyên tử có Z = 11 → p = 11, e = 11; N = 23 - 11 = 12 → Tổng số hạt = 11 + 11 + 12 = 34 hạt.'
+      },
+      {
+        q: `<strong>Câu 7:</strong> Nguyên tử của nguyên tố X có 17 electron và 18 neutron. Kí hiệu nguyên tử của X là:`,
+        opts: [nuc(35,17,'X'), nuc(18,17,'X'), nuc(35,18,'X'), nuc(17,35,'X')],
+        ans: 0,
+        exp: `Vì nguyên tử trung hòa điện nên p = e = Z = 17; số khối A = 17 + 18 = 35 → ${nuc(35,17,'X')}.`
+      },
+      {
+        q: `<strong>Câu 8:</strong> Trong kí hiệu nguyên tử ${nuc('A','Z','X')}, chỉ số A và Z lần lượt biểu thị:`,
+        opts: ['Số hiệu nguyên tử và số khối.', 'Số khối và số hiệu nguyên tử.', 'Số neutron và số proton.', 'Số proton và số neutron.'],
+        ans: 1,
+        exp: 'Chỉ số phía trên bên trái (A) là số khối, chỉ số phía dưới bên trái (Z) là số hiệu nguyên tử.'
+      },
+      {
+        q: `<strong>Câu 9:</strong> Nguyên tử Uranium có kí hiệu ${nuc(235,92,'U')}. Số hạt mang điện trong một nguyên tử ${nuc(235,92,'U')} là:`,
+        opts: ['92', '143', '184', '235'],
+        ans: 2,
+        exp: 'Các hạt mang điện gồm proton (+1) và electron (-1). Số hạt mang điện = p + e = 92 + 92 = 184 hạt.'
+      },
+      {
+        q: `<strong>Câu 10:</strong> Một nguyên tử Y có tổng số hạt p, n, e bằng 40, trong đó số hạt mang điện nhiều hơn số hạt không mang điện là 12. Kí hiệu nguyên tử Y là:`,
+        opts: [nuc(27,13,'Y'), nuc(26,13,'Y'), nuc(28,14,'Y'), nuc(24,12,'Y')],
+        ans: 0,
+        exp: 'Ta có hệ: 2Z + N = 40 và 2Z - N = 12 → 4Z = 52 → Z = 13; N = 14 → A = 13 + 14 = 27 → Kí hiệu là ' + nuc(27,13,'Y') + '.'
+      }
+    ];
+
+    const b2m3Questions = [
+      {
+        q: `<strong>Câu 1 (GV):</strong> Cho các nguyên tử sau: ${nuc(5,2,'X')}, ${nuc(7,3,'Y')}, ${nuc(9,4,'Z')}, ${nuc(11,5,'M')}, ${nuc(12,5,'T')}. Những nguyên tử đồng vị của nhau là:`,
+        opts: ['X và T.', 'Y và Z.', 'M và T.', 'Y và M.'],
+        ans: 2,
+        exp: `M và T đều có cùng Z = 5 (cùng số proton) và khác số khối (11 và 12) nên là đồng vị của nhau.`
+      },
+      {
+        q: `<strong>Câu 2 (GV):</strong> Dãy nào sau đây gồm các đồng vị của cùng một nguyên tố hóa học?`,
+        opts: [
+          `${nuc(14,6,'X')}, ${nuc(14,7,'Y')}, ${nuc(14,8,'Z')}.`,
+          `${nuc(19,9,'X')}, ${nuc(19,10,'Y')}, ${nuc(20,10,'Z')}.`,
+          `${nuc(28,14,'X')}, ${nuc(29,14,'Y')}, ${nuc(30,14,'Z')}.`,
+          `${nuc(40,18,'X')}, ${nuc(40,19,'Y')}, ${nuc(40,20,'Z')}.`
+        ],
+        ans: 2,
+        exp: `Dãy ${nuc(28,14,'X')}, ${nuc(29,14,'Y')}, ${nuc(30,14,'Z')} đều có cùng số proton Z = 14 (nguyên tố Silicon) nên là các đồng vị của nhau.`
+      },
+      {
+        q: `<strong>Câu 3:</strong> Nguyên nhân dẫn đến sự khác nhau về số khối giữa các đồng vị của cùng một nguyên tố hóa học là do khác nhau về:`,
+        opts: ['Số proton.', 'Số neutron.', 'Số electron.', 'Điện tích hạt nhân.'],
+        ans: 1,
+        exp: 'Các đồng vị có cùng số proton (Z) nhưng khác nhau về số neutron (N) nên số khối A = Z + N khác nhau.'
+      },
+      {
+        q: `<strong>Câu 4:</strong> Hydrogen có 3 đồng vị là ${nuc(1,1,'H')}, ${nuc(2,1,'H')}, ${nuc(3,1,'H')} và Oxygen có 3 đồng vị là ${nuc(16,8,'O')}, ${nuc(17,8,'O')}, ${nuc(18,8,'O')}. Số loại phân tử H<sub>2</sub>O tối đa có thể tạo thành từ các đồng vị trên là:`,
+        opts: ['6', '9', '18', '27'],
+        ans: 2,
+        exp: 'Số cách chọn cặp nguyên tử H từ 3 đồng vị (có lặp lại) là 3 + 3 = 6 cách; số cách chọn 1 nguyên tử O là 3 cách → Tổng số phân tử H₂O = 6 × 3 = 18.'
+      },
+      {
+        q: `<strong>Câu 5:</strong> Đồng vị phóng xạ nào sau đây được ứng dụng phổ biến để xác định niên đại các cổ vật khảo cổ học?`,
+        opts: [nuc(12,6,'C'), nuc(14,6,'C'), nuc(16,8,'O'), nuc(23,11,'Na')],
+        ans: 1,
+        exp: `Đồng vị phóng xạ ${nuc(14,6,'C')} (Carbon-14) có chu kì bán rã 5730 năm, dùng để xác định tuổi cổ vật hữu cơ.`
+      },
+      {
+        q: `<strong>Câu 6:</strong> Nhận định nào sau đây là <strong>đúng</strong> khi so sánh hai đồng vị ${nuc(35,17,'Cl')} và ${nuc(37,17,'Cl')}?`,
+        opts: [
+          'Chúng có số electron khác nhau.',
+          'Chúng có tính chất hóa học giống nhau.',
+          'Chúng có số neutron bằng nhau.',
+          'Chúng có khối lượng nguyên tử bằng nhau.'
+        ],
+        ans: 1,
+        exp: 'Hai đồng vị của cùng một nguyên tố có cùng cấu hình lớp vỏ electron nên có tính chất hóa học giống nhau, chỉ khác tính chất vật lí (khối lượng, tỉ khối...).'
+      },
+      {
+        q: `<strong>Câu 7:</strong> Nguyên tử X có 29 proton và 34 neutron; nguyên tử Y có 29 electron và số khối 65. Phát biểu nào sau đây đúng?`,
+        opts: [
+          'X và Y thuộc hai nguyên tố hóa học khác nhau.',
+          'X và Y là hai đồng vị của cùng một nguyên tố hóa học.',
+          'X và Y có cùng số neutron.',
+          'X có số khối lớn hơn Y.'
+        ],
+        ans: 1,
+        exp: 'X có Z = 29, A = 29 + 34 = 63; Y có Z = e = 29, A = 65. Cùng Z = 29 và khác số khối nên X và Y là hai đồng vị của nhau (Copper - Cu).'
+      },
+      {
+        q: `<strong>Câu 8:</strong> Trong y học hạt nhân, đồng vị phóng xạ ${nuc(131,53,'I')} thường được dùng để chẩn đoán và điều trị bệnh liên quan đến cơ quan nào?`,
+        opts: ['Tuyến giáp.', 'Dạ dày.', 'Tim mạch.', 'Xương khớp.'],
+        ans: 0,
+        exp: `Đồng vị phóng xạ ${nuc(131,53,'I')} tập trung mạnh ở tuyến giáp nên được dùng để điều trị ung thư tuyến giáp và bệnh cường giáp.`
+      },
+      {
+        q: `<strong>Câu 9:</strong> Cặp nguyên tử nào sau đây <strong>không phải</strong> là đồng vị của nhau?`,
+        opts: [
+          `${nuc(1,1,'H')} và ${nuc(2,1,'H')}.`,
+          `${nuc(16,8,'O')} và ${nuc(18,8,'O')}.`,
+          `${nuc(40,18,'Ar')} và ${nuc(40,20,'Ca')}.`,
+          `${nuc(63,29,'Cu')} và ${nuc(65,29,'Cu')}.`
+        ],
+        ans: 2,
+        exp: `${nuc(40,18,'Ar')} (Z=18) và ${nuc(40,20,'Ca')} (Z=20) có số proton khác nhau (khác nguyên tố) nhưng cùng số khối A = 40 nên được gọi là nguyên tử đồng khối, không phải đồng vị.`
+      },
+      {
+        q: `<strong>Câu 10:</strong> Đồng vị ${nuc(2,1,'H')} (Deuterium) kết hợp với đồng vị ${nuc(16,8,'O')} tạo thành phân tử nước nặng D<sub>2</sub>O có phân tử khối bằng:`,
+        opts: ['18', '19', '20', '22'],
+        ans: 2,
+        exp: 'Phân tử khối của D₂O = 2 × 2 + 16 = 20 amu.'
+      }
+    ];
+
+    function renderMiniMcqSection(containerId, list, prefix) {
+      const container = document.getElementById(containerId);
+      const letters = ['A', 'B', 'C', 'D'];
+      container.innerHTML = list.map((item, idx) => `
+        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-3">
+          <p class="text-sm text-slate-800 leading-relaxed">${item.q}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${item.opts.map((opt, oIdx) => `
+              <button id="${prefix}-btn-${idx}-${oIdx}" onclick="checkMiniMcq('${prefix}', ${idx}, ${oIdx})"
+                class="text-left px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-teal-50 text-xs sm:text-sm font-semibold text-slate-800 transition flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 font-bold flex items-center justify-center text-xs shrink-0">${letters[oIdx]}</span>
+                <span>${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div id="${prefix}-fb-${idx}" class="hidden text-xs p-3 rounded-xl"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkMiniMcq(prefix, qIdx, chosenIdx) {
+      const list = prefix === 'b2m1' ? b2m1Questions : (prefix === 'b2m2' ? b2m2Questions : b2m3Questions);
+      const item = list[qIdx];
+      const fb = document.getElementById(`${prefix}-fb-${qIdx}`);
+      fb.classList.remove('hidden');
+
+      item.opts.forEach((_, i) => {
+        const btn = document.getElementById(`${prefix}-btn-${qIdx}-${i}`);
+        btn.className = 'text-left px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-800 transition flex items-center gap-2';
+        if (i === item.ans) {
+          btn.className = 'text-left px-3 py-2 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-xs sm:text-sm font-bold text-emerald-900 flex items-center gap-2';
+        } else if (i === chosenIdx && chosenIdx !== item.ans) {
+          btn.className = 'text-left px-3 py-2 rounded-xl border-2 border-rose-500 bg-rose-50 text-xs sm:text-sm font-bold text-rose-900 flex items-center gap-2';
+        }
+      });
+
+      if (chosenIdx === item.ans) {
+        fb.className = 'text-xs p-3 rounded-xl bg-emerald-100 text-emerald-900 border border-emerald-300';
+        fb.innerHTML = `✅ <strong>Chính xác!</strong><br>💡 <em>Giải thích:</em> ${item.exp}`;
+      } else {
+        fb.className = 'text-xs p-3 rounded-xl bg-rose-100 text-rose-900 border border-rose-300';
+        fb.innerHTML = `❌ <strong>Chưa đúng!</strong><br>💡 <em>Giải thích:</em> ${item.exp}`;
+      }
+    }
+
+    // ==================== 6. BÀI 2 - MỤC IV: 10 BÀI TẬP NGẪU NHIÊN (PHỔ MS, Ā, % ĐỒNG VỊ, % HỢP CHẤT) ====================
+    let b2m4Problems = [];
+
+    function drawMiniMSSvg(peaks, maxM) {
+      const w = 280, h = 145;
+      const axisX0 = 36, axisX1 = 265, axisY0 = 15, axisY1 = 118;
+      const scaleX = (axisX1 - axisX0) / (maxM + 8);
+      let lines = '';
+      peaks.forEach((pk, idx) => {
+        const x = axisX0 + pk.m * scaleX;
+        const barH = (pk.pct / 100) * (axisY1 - axisY0 - 12);
+        const yTop = axisY1 - barH;
+        const color = idx === 0 ? '#0284C7' : (idx === 1 ? '#EA580C' : '#059669');
+        const labelOffset = idx === 0 ? -12 : (idx === 1 ? 18 : 34);
+        lines += `
+          <line x1="${x}" y1="${axisY1}" x2="${x}" y2="${yTop}" stroke="${color}" stroke-width="3.5" />
+          <text x="${x + labelOffset}" y="${Math.max(14, yTop - 4)}" font-size="9.5" font-weight="800" fill="${color}" text-anchor="middle">${pk.label} (${pk.pct}%)</text>
+          <text x="${x}" y="${axisY1 + 12}" font-size="8.5" font-weight="700" fill="#334155" text-anchor="middle">${pk.m}</text>
+        `;
+      });
+      return `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full max-w-xs mx-auto bg-white rounded-xl border border-slate-200 p-1">
+          <line x1="${axisX0}" y1="${axisY0}" x2="${axisX0}" y2="${axisY1}" stroke="#334155" stroke-width="1.5" />
+          <line x1="${axisX0}" y1="${axisY1}" x2="${axisX1}" y2="${axisY1}" stroke="#334155" stroke-width="1.5" />
+          <text x="12" y="68" font-size="8.5" font-weight="700" fill="#475569" transform="rotate(-90 12 68)" text-anchor="middle">% số nguyên tử</text>
+          <text x="31" y="24" font-size="8" text-anchor="end">100</text>
+          <text x="31" y="70" font-size="8" text-anchor="end">50</text>
+          <text x="31" y="120" font-size="8" text-anchor="end">0</text>
+          <text x="${axisX1}" y="${axisY1 + 13}" font-size="8.5" font-weight="700" text-anchor="end">m/z</text>
+          ${lines}
+        </svg>
+      `;
+    }
+
+    function generateB2M4Exercises() {
+      const p1 = +(68 + Math.random() * 4).toFixed(2);
+      const p2 = +(100 - p1).toFixed(2);
+      const ans1 = +((63 * p1 + 65 * p2) / 100).toFixed(2);
+
+      const b10 = +(19 + Math.random() * 2).toFixed(1);
+      const b11 = +(100 - b10).toFixed(1);
+      const ans2 = +((10 * b10 + 11 * b11) / 100).toFixed(2);
+
+      const mg24 = +(78 + Math.random() * 2).toFixed(1);
+      const mg25 = 10.0;
+      const mg26 = +(100 - mg24 - mg25).toFixed(1);
+      const ans3 = +((24 * mg24 + 25 * mg25 + 26 * mg26) / 100).toFixed(2);
+
+      const br79 = +(50 + Math.random() * 2).toFixed(2);
+      const br81 = +(100 - br79).toFixed(2);
+      const ans4 = +((79 * br79 + 81 * br81) / 100).toFixed(2);
+
+      const ag107 = +(51 + Math.random() * 2).toFixed(2);
+      const ag109 = +(100 - ag107).toFixed(2);
+      const ans5 = +((107 * ag107 + 109 * ag109) / 100).toFixed(2);
+
+      const cl35Pct = +(75 + Math.random() * 1.5).toFixed(2);
+      const clAvg = +((35 * cl35Pct + 37 * (100 - cl35Pct)) / 100).toFixed(3);
+
+      const cu65Pct = +(30 + Math.random() * 2).toFixed(2);
+      const cuAvg = +((63 * (100 - cu65Pct) + 65 * cu65Pct) / 100).toFixed(3);
+
+      const b11Pct = +(80 + Math.random() * 1.5).toFixed(1);
+      const bAvg = +((10 * (100 - b11Pct) + 11 * b11Pct) / 100).toFixed(3);
+
+      const ne20 = +(90 + Math.random() * 1.2).toFixed(2);
+      const ne21 = 0.27;
+      const ne22 = +(100 - ne20 - ne21).toFixed(2);
+      const ans9 = +((20 * ne20 + 21 * ne21 + 22 * ne22) / 100).toFixed(2);
+
+      const pct37ClInHCl = +((0.2423 * 37) / (1 + 35.48) * 100).toFixed(2);
+
+      b2m4Problems = [
+        {
+          id: 1,
+          badge: '📊 Phổ khối lượng MS #1',
+          q: `Quan sát phổ khối lượng của Copper (Cu) dưới đây, hãy tính <strong>nguyên tử khối trung bình</strong> của Copper (làm tròn 2 chữ số thập phân):`,
+          svg: drawMiniMSSvg([
+            { m: 63, pct: p1, label: '⁶³Cu' },
+            { m: 65, pct: p2, label: '⁶⁵Cu' }
+          ], 75),
+          ans: ans1,
+          tol: 0.03,
+          unit: 'amu',
+          exp: `<span style="text-decoration: overline;">A</span><sub>Cu</sub> = (63 · ${p1} + 65 · ${p2}) / 100 = <strong>${ans1}</strong>.`
+        },
+        {
+          id: 2,
+          badge: '📊 Phổ khối lượng MS #2',
+          q: `Dựa vào phổ khối lượng của Boron (B) dưới đây, tính <strong>nguyên tử khối trung bình</strong> của Boron (làm tròn 2 chữ số thập phân):`,
+          svg: drawMiniMSSvg([
+            { m: 10, pct: b10, label: '¹⁰B' },
+            { m: 11, pct: b11, label: '¹¹B' }
+          ], 16),
+          ans: ans2,
+          tol: 0.03,
+          unit: 'amu',
+          exp: `<span style="text-decoration: overline;">A</span><sub>B</sub> = (10 · ${b10} + 11 · ${b11}) / 100 = <strong>${ans2}</strong>.`
+        },
+        {
+          id: 3,
+          badge: '📊 Phổ khối lượng MS #3',
+          q: `Phổ khối lượng của Magnesium (Mg) có 3 đỉnh như hình vẽ. Tính <strong>nguyên tử khối trung bình</strong> của Magnesium (làm tròn 2 chữ số thập phân):`,
+          svg: drawMiniMSSvg([
+            { m: 24, pct: mg24, label: '²⁴Mg' },
+            { m: 25, pct: mg25, label: '²⁵Mg' },
+            { m: 26, pct: mg26, label: '²⁶Mg' }
+          ], 32),
+          ans: ans3,
+          tol: 0.03,
+          unit: 'amu',
+          exp: `<span style="text-decoration: overline;">A</span><sub>Mg</sub> = (24 · ${mg24} + 25 · ${mg25} + 26 · ${mg26}) / 100 = <strong>${ans3}</strong>.`
+        },
+        {
+          id: 4,
+          badge: '🧮 Tính nguyên tử khối TB',
+          q: `Trong tự nhiên, nguyên tố Bromine có hai đồng vị bền là ${nuc(79,35,'Br')} chiếm <strong>${br79}%</strong> và ${nuc(81,35,'Br')} chiếm <strong>${br81}%</strong> số nguyên tử. Tính nguyên tử khối trung bình của Bromine (làm tròn 2 chữ số thập phân):`,
+          ans: ans4,
+          tol: 0.03,
+          unit: 'amu',
+          exp: `<span style="text-decoration: overline;">A</span><sub>Br</sub> = (79 · ${br79} + 81 · ${br81}) / 100 = <strong>${ans4}</strong>.`
+        },
+        {
+          id: 5,
+          badge: '🧮 Tính nguyên tử khối TB',
+          q: `Silver (Ag) có hai đồng vị bền là ${nuc(107,47,'Ag')} (chiếm <strong>${ag107}%</strong>) và ${nuc(109,47,'Ag')} (chiếm <strong>${ag109}%</strong>). Tính nguyên tử khối trung bình của Silver (làm tròn 2 chữ số thập phân):`,
+          ans: ans5,
+          tol: 0.03,
+          unit: 'amu',
+          exp: `<span style="text-decoration: overline;">A</span><sub>Ag</sub> = (107 · ${ag107} + 109 · ${ag109}) / 100 = <strong>${ans5}</strong>.`
+        },
+        {
+          id: 6,
+          badge: '📐 Tìm tỉ lệ % đồng vị',
+          q: `Nguyên tố Chlorine có hai đồng vị bền là ${nuc(35,17,'Cl')} và ${nuc(37,17,'Cl')}. Biết nguyên tử khối trung bình của Chlorine bằng <strong>${clAvg}</strong>. Tính phần trăm số nguyên tử của đồng vị ${nuc(35,17,'Cl')} (làm tròn 2 chữ số thập phân):`,
+          ans: cl35Pct,
+          tol: 0.08,
+          unit: '%',
+          exp: `Gọi x% là tỉ lệ của ${nuc(35,17,'Cl')} → (100 - x)% là tỉ lệ của ${nuc(37,17,'Cl')}. Ta có: [35x + 37(100 - x)] / 100 = ${clAvg} ⇒ x = <strong>${cl35Pct}%</strong>.`
+        },
+        {
+          id: 7,
+          badge: '📐 Tìm tỉ lệ % đồng vị',
+          q: `Copper có hai đồng vị bền là ${nuc(63,29,'Cu')} và ${nuc(65,29,'Cu')} với nguyên tử khối trung bình là <strong>${cuAvg}</strong>. Tính tỉ lệ phần trăm số nguyên tử của đồng vị ${nuc(65,29,'Cu')} (làm tròn 2 chữ số thập phân):`,
+          ans: cu65Pct,
+          tol: 0.08,
+          unit: '%',
+          exp: `Gọi y% là tỉ lệ của ${nuc(65,29,'Cu')}. Ta có: [63(100 - y) + 65y] / 100 = ${cuAvg} ⇒ 2y = ${(cuAvg * 100 - 6300).toFixed(1)} ⇒ y = <strong>${cu65Pct}%</strong>.`
+        },
+        {
+          id: 8,
+          badge: '📐 Tìm tỉ lệ % đồng vị',
+          q: `Boron có hai đồng vị là ${nuc(10,5,'B')} và ${nuc(11,5,'B')}. Biết nguyên tử khối trung bình của Boron là <strong>${bAvg}</strong>. Tính tỉ lệ phần trăm số nguyên tử của đồng vị ${nuc(11,5,'B')} (làm tròn 1 chữ số thập phân):`,
+          ans: b11Pct,
+          tol: 0.1,
+          unit: '%',
+          exp: `Gọi a% là tỉ lệ của ${nuc(11,5,'B')}. Ta có: [10(100 - a) + 11a] / 100 = ${bAvg} ⇒ a = <strong>${b11Pct}%</strong>.`
+        },
+        {
+          id: 9,
+          badge: '🧮 Hỗn hợp 3 đồng vị',
+          q: `Neon trong tự nhiên có 3 đồng vị: ${nuc(20,10,'Ne')} (${ne20}%), ${nuc(21,10,'Ne')} (${ne21}%) và ${nuc(22,10,'Ne')} (${ne22}%). Tính nguyên tử khối trung bình của Neon (làm tròn 2 chữ số thập phân):`,
+          ans: ans9,
+          tol: 0.03,
+          unit: 'amu',
+          exp: `<span style="text-decoration: overline;">A</span><sub>Ne</sub> = (20·${ne20} + 21·${ne21} + 22·${ne22}) / 100 = <strong>${ans9}</strong>.`
+        },
+        {
+          id: 10,
+          badge: '🧪 % Đồng vị trong hợp chất',
+          q: `Cho H = 1; Chlorine có hai đồng vị ${nuc(35,17,'Cl')} (75,77%) và ${nuc(37,17,'Cl')} (24,23%), nguyên tử khối trung bình <span style="text-decoration: overline;">A</span><sub>Cl</sub> = 35,48. Tính <strong>phần trăm khối lượng</strong> của đồng vị ${nuc(37,17,'Cl')} có trong phân tử acid <strong>HCl</strong> (làm tròn 2 chữ số thập phân):`,
+          ans: pct37ClInHCl,
+          tol: 0.05,
+          unit: '%',
+          exp: `Xét 1 mol HCl có khối lượng M = 1 + 35,48 = 36,48 gam. Trong 1 mol HCl có 1 mol Cl chứa 0,2423 mol đồng vị ${nuc(37,17,'Cl')}.<br>Vậy %m(${nuc(37,17,'Cl')}) = (0,2423 × 37 / 36,48) × 100% = <strong>${pct37ClInHCl}%</strong>.`
+        }
+      ];
+
+      const container = document.getElementById('b2-m4-exercises');
+      container.innerHTML = b2m4Problems.map(item => `
+        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 flex flex-col justify-between space-y-3">
+          <div class="space-y-2">
+            <span class="inline-block text-[11px] font-bold bg-teal-100 text-teal-900 px-2.5 py-0.5 rounded-full">${item.badge}</span>
+            <p class="text-sm text-slate-800 leading-relaxed"><span class="font-extrabold text-teal-700">Bài ${item.id}:</span> ${item.q}</p>
+            ${item.svg ? `<div class="pt-1">${item.svg}</div>` : ''}
+          </div>
+          <div class="space-y-2">
+            <div class="flex items-center gap-2">
+              <input id="b2m4-inp-${item.id}" type="text" placeholder="Nhập đáp án..." class="w-36 px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-sm font-bold focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              <span class="text-xs font-bold text-slate-600">${item.unit}</span>
+              <button onclick="checkB2M4(${item.id})" class="ml-auto px-3.5 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow">Kiểm tra</button>
+            </div>
+            <div id="b2m4-fb-${item.id}" class="hidden text-xs p-3 rounded-xl"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function checkB2M4(id) {
+      const item = b2m4Problems.find(x => x.id === id);
+      const raw = document.getElementById(`b2m4-inp-${id}`).value.trim().replace(',', '.');
+      const fb = document.getElementById(`b2m4-fb-${id}`);
+      const val = parseFloat(raw);
+      fb.classList.remove('hidden');
+      if (isNaN(val)) {
+        fb.className = 'text-xs p-3 rounded-xl bg-amber-100 text-amber-900 border border-amber-300';
+        fb.innerHTML = '⚠️ Vui lòng nhập giá trị số hợp lệ!';
+        return;
+      }
+      if (Math.abs(val - item.ans) <= item.tol) {
+        fb.className = 'text-xs p-3 rounded-xl bg-emerald-100 text-emerald-900 border border-emerald-300';
+        fb.innerHTML = `✅ <strong>Chính xác!</strong> Đáp án: <strong>${item.ans} ${item.unit}</strong>.<br>💡 <em>Lời giải:</em> ${item.exp}`;
+      } else {
+        fb.className = 'text-xs p-3 rounded-xl bg-rose-100 text-rose-900 border border-rose-300';
+        fb.innerHTML = `❌ <strong>Chưa đúng!</strong> Đáp án đúng là <strong>${item.ans} ${item.unit}</strong>.<br>💡 <em>Lời giải chi tiết:</em> ${item.exp}`;
+      }
+    }
+
+    // ==================== 7. NGÂN HÀNG CÂU HỎI CỦNG CỐ BÀI 1 (25 MCQ + 5 Đ/S + 15 TRẢ LỜI NGẮN = 45 CÂU) ====================
+    const quiz1Bank = {
+      mcq: [
+        { q: 'Nguyên tử được cấu tạo bởi những loại hạt cơ bản nào?', opts: ['Proton, neutron và electron.', 'Chỉ có proton và neutron.', 'Chỉ có proton và electron.', 'Neutron, electron và photon.'], ans: 0, exp: 'Nguyên tử gồm hạt nhân (chứa proton và neutron) và vỏ nguyên tử (chứa electron).' },
+        { q: 'Hạt nhân của hầu hết các nguyên tử được tạo thành từ các loại hạt nào?', opts: ['Proton và neutron.', 'Proton và electron.', 'Neutron và electron.', 'Chỉ có hạt proton.'], ans: 0, exp: 'Hạt nhân nguyên tử chứa proton và neutron (trừ đồng vị ¹₁H chỉ có 1 proton).' },
+        { q: 'Loại hạt nào mang điện tích âm trong nguyên tử?', opts: ['Electron.', 'Proton.', 'Neutron.', 'Hạt nhân.'], ans: 0, exp: 'Electron mang điện tích âm (-1,602·10⁻¹⁹ C, điện tích tương đối -1).' },
+        { q: 'Loại hạt nào không mang điện tích trong nguyên tử?', opts: ['Neutron.', 'Proton.', 'Electron.', 'Hạt alpha.'], ans: 0, exp: 'Neutron có điện tích bằng 0 (trung hòa điện).' },
+        { q: 'Trong thí nghiệm của J.J. Thomson, chùm tia âm cực bị lệch về phía bản cực dương của tụ điện chứng tỏ:', opts: ['Tia âm cực gồm các hạt mang điện tích âm.', 'Tia âm cực không mang điện.', 'Tia âm cực gồm các hạt mang điện tích dương.', 'Tia âm cực là sóng ánh sáng.'], ans: 0, exp: 'Hai điện tích trái dấu hút nhau nên tia âm cực lệch về phía cực dương chứng tỏ nó mang điện tích âm.' },
+        { q: 'Trong thí nghiệm bắn phá lá vàng mỏng của E. Rutherford, hầu hết các hạt alpha xuyên thẳng qua lá vàng chứng tỏ:', opts: ['Nguyên tử có cấu tạo rỗng, kích thước hạt nhân rất nhỏ.', 'Nguyên tử là khối cầu đặc khít.', 'Hạt nhân mang điện tích âm.', 'Electron đứng yên trong nguyên tử.'], ans: 0, exp: 'Phần lớn không gian nguyên tử là rỗng nên các hạt alpha đi xuyên thẳng qua dễ dàng.' },
+        { q: 'Khối lượng của nguyên tử tập trung hầu hết ở đâu?', opts: ['Ở hạt nhân nguyên tử.', 'Ở lớp vỏ electron.', 'Phân bố đều toàn nguyên tử.', 'Ở khoảng không gian giữa vỏ và hạt nhân.'], ans: 0, exp: 'Khối lượng proton và neutron lớn gấp ~1837 lần electron nên khối lượng nguyên tử tập trung ở hạt nhân.' },
+        { q: 'Điện tích tương đối của proton, neutron và electron lần lượt là:', opts: ['+1, 0, -1.', '-1, 0, +1.', '+1, -1, 0.', '0, +1, -1.'], ans: 0, exp: 'Proton mang điện +1, neutron bằng 0, electron mang điện -1.' },
+        { q: 'Khối lượng của một electron xấp xỉ bằng bao nhiêu amu?', opts: ['0,00055 amu.', '1,0073 amu.', '1,0087 amu.', '12 amu.'], ans: 0, exp: '1 electron có khối lượng bằng 1/1837 ≈ 0,00055 amu.' },
+        { q: 'Đơn vị nào sau đây không dùng để đo kích thước nguyên tử?', opts: ['amu.', 'nm (nanomet).', 'pm (picomet).', 'Å (Angstrom).'], ans: 0, exp: 'amu là đơn vị đo khối lượng nguyên tử, không phải đơn vị đo độ dài/kích thước.' },
+        { q: 'Giá trị của 1 Å (Angstrom) bằng bao nhiêu met (m)?', opts: ['10⁻¹⁰ m.', '10⁻⁹ m.', '10⁻¹² m.', '10⁻⁶ m.'], ans: 0, exp: '1 Å = 10⁻¹⁰ m = 0,1 nm = 100 pm.' },
+        { q: 'Đường kính của hạt nhân nguyên tử nhỏ hơn đường kính của nguyên tử khoảng bao nhiêu lần?', opts: ['10.000 lần (10⁴ lần).', '10 lần.', '100 lần.', '100.000.000 lần.'], ans: 0, exp: 'Đường kính nguyên tử ~10⁻¹⁰ m, đường kính hạt nhân ~10⁻¹⁴ m → tỉ lệ 10⁴ = 10.000 lần.' },
+        { q: '1 đơn vị khối lượng nguyên tử (1 amu) xấp xỉ bằng:', opts: ['1,6605 · 10⁻²⁷ kg.', '9,109 · 10⁻³¹ kg.', '1,602 · 10⁻¹⁹ kg.', '1,673 · 10⁻²⁴ kg.'], ans: 0, exp: '1 amu = 1/12 khối lượng nguyên tử ¹²C ≈ 1,6605·10⁻²⁷ kg = 1,6605·10⁻²⁴ g.' },
+        { q: 'Vì nguyên tử trung hòa về điện nên trong mọi nguyên tử ta luôn có:', opts: ['Số proton = số electron.', 'Số proton = số neutron.', 'Số neutron = số electron.', 'Số khối A = số proton.'], ans: 0, exp: 'Tổng điện tích dương (+Z) cân bằng tổng điện tích âm (-Z) nên số p = số e.' },
+        { q: 'Số khối (A) của hạt nhân nguyên tử bằng:', opts: ['Tổng số hạt proton và neutron.', 'Tổng số hạt proton và electron.', 'Tổng số hạt neutron và electron.', 'Tổng số hạt p, n và e.'], ans: 0, exp: 'Số khối A = Z + N = số proton + số neutron.' },
+        { q: 'Nguyên tử Sodium (Na) có 11 proton và 12 neutron. Số khối của nguyên tử Na là:', opts: ['23.', '11.', '12.', '34.'], ans: 0, exp: 'A = Z + N = 11 + 12 = 23.' },
+        { q: 'Nguyên tử Chlorine (Cl) có Z = 17 và số khối A = 35. Số hạt neutron trong hạt nhân nguyên tử Cl là:', opts: ['18.', '17.', '35.', '52.'], ans: 0, exp: 'Số neutron N = A - Z = 35 - 17 = 18.' },
+        { q: 'Một nguyên tử X có 19 electron và 20 neutron. Điện tích hạt nhân của nguyên tử X là:', opts: ['+19.', '+20.', '+39.', '-19.'], ans: 0, exp: 'Số p = số e = 19 → Điện tích hạt nhân của X là +19.' },
+        { q: 'Hạt nhân nguyên tử Phosphorus (P) có 15 proton và 16 neutron. Khối lượng nguyên tử P xấp xỉ bằng:', opts: ['31 amu.', '15 amu.', '16 amu.', '46 amu.'], ans: 0, exp: 'Khối lượng nguyên tử theo amu xấp xỉ số khối A = 15 + 16 = 31 amu.' },
+        { q: 'Trong nguyên tử Iron (Fe) có 26 proton, 30 neutron và 26 electron. Tổng số hạt mang điện là:', opts: ['52.', '26.', '56.', '82.'], ans: 0, exp: 'Hạt mang điện gồm p và e → Tổng số hạt mang điện = 26 + 26 = 52.' },
+        { q: 'Nguyên tử Aluminium (Al) có 13 proton, 14 neutron. Số hạt không mang điện trong nguyên tử Al là:', opts: ['14.', '13.', '27.', '40.'], ans: 0, exp: 'Hạt không mang điện là neutron → có 14 hạt.' },
+        { q: 'Một nguyên tử M có tổng số hạt cơ bản (p, n, e) là 34, trong đó số hạt không mang điện là 12. Số proton của M là:', opts: ['11.', '12.', '22.', '23.'], ans: 0, exp: 'Ta có 2p + n = 34 mà n = 12 ⇒ 2p = 22 ⇒ p = 11.' },
+        { q: 'Một nguyên tử R có 20 proton và số khối A = 40. Số hiệu nguyên tử của R là:', opts: ['20.', '40.', '60.', '10.'], ans: 0, exp: 'Số hiệu nguyên tử Z chính bằng số proton = 20.' },
+        { q: 'Hạt nhân nguyên tử nào sau đây không chứa hạt neutron?', opts: ['¹₁H (Protium).', '²₁H (Deuterium).', '⁴₂He (Helium).', '¹²₆C (Carbon).'], ans: 0, exp: 'Đồng vị ¹₁H có Z = 1, A = 1 ⇒ N = 1 - 1 = 0 neutron.' },
+        { q: 'Khối lượng tuyệt đối của 1 nguyên tử Carbon-12 (12 amu) theo gam xấp xỉ bằng:', opts: ['1,9926 · 10⁻²³ g.', '1,6605 · 10⁻²⁴ g.', '1,9926 · 10⁻²⁶ g.', '12 · 10⁻²³ g.'], ans: 0, exp: 'm = 12 × 1,6605·10⁻²⁴ g = 1,9926·10⁻²³ g.' }
+      ],
+      tf: [
+        {
+          q: 'Xét các phát biểu về cấu tạo của nguyên tử:',
+          items: [
+            { text: 'a) Mọi nguyên tử đều được cấu tạo bởi 3 loại hạt cơ bản là proton, neutron và electron.', ans: false },
+            { text: 'b) Trong nguyên tử, số đơn vị điện tích hạt nhân luôn bằng số proton và bằng số electron.', ans: true },
+            { text: 'c) Khối lượng của electron rất nhỏ so với khối lượng của proton và neutron.', ans: true },
+            { text: 'd) Hạt nhân nguyên tử có kích thước rất lớn, chiếm hầu hết thể tích của nguyên tử.', ans: false }
+          ],
+          exp: 'a) Sai vì đồng vị ¹₁H không có neutron; b) Đúng; c) Đúng (mₑ ≈ 1/1837 mₚ); d) Sai vì nguyên tử có cấu tạo rỗng, hạt nhân có kích thước rất nhỏ ở tâm.'
+        },
+        {
+          q: 'Cho thí nghiệm bắn phá lá vàng mỏng của E. Rutherford bằng chùm hạt alpha (α):',
+          items: [
+            { text: 'a) Hầu hết các hạt alpha đi xuyên thẳng qua lá vàng chứng tỏ nguyên tử có cấu tạo rỗng.', ans: true },
+            { text: 'b) Một số ít hạt alpha bị lệch hướng vì bị hạt nhân mang điện tích âm hút lại.', ans: false },
+            { text: 'c) Rất ít hạt alpha bị bật ngược trở lại khi va chạm trực diện với hạt nhân.', ans: true },
+            { text: 'd) Thí nghiệm này đã giúp tìm ra hạt electron trong nguyên tử.', ans: false }
+          ],
+          exp: 'a) Đúng; b) Sai vì hạt nhân mang điện tích dương nên đẩy hạt α (+); c) Đúng; d) Sai vì thí nghiệm này phát hiện ra hạt nhân nguyên tử.'
+        },
+        {
+          q: 'Xét các đơn vị đo kích thước và khối lượng của nguyên tử:',
+          items: [
+            { text: 'a) 1 Å = 10⁻¹⁰ m = 0,1 nm = 100 pm.', ans: true },
+            { text: 'b) Nguyên tử nhỏ nhất là nguyên tử Hydrogen có bán kính khoảng 0,53 Å.', ans: true },
+            { text: 'c) 1 amu bằng khối lượng của một nguyên tử đồng vị ¹²C.', ans: false },
+            { text: 'd) 1 amu xấp xỉ bằng 1,6605 · 10⁻²⁴ gam.', ans: true }
+          ],
+          exp: 'a) Đúng; b) Đúng; c) Sai vì 1 amu bằng 1/12 khối lượng của một nguyên tử đồng vị ¹²C; d) Đúng.'
+        },
+        {
+          q: 'Nguyên tử Potassium (K) có số hiệu nguyên tử Z = 19 và số khối A = 39:',
+          items: [
+            { text: 'a) Hạt nhân nguyên tử K có 19 proton và 39 neutron.', ans: false },
+            { text: 'b) Lớp vỏ nguyên tử K có 19 electron.', ans: true },
+            { text: 'c) Điện tích hạt nhân của nguyên tử K là +19.', ans: true },
+            { text: 'd) Tổng số hạt cơ bản (p, n, e) trong nguyên tử K là 58.', ans: true }
+          ],
+          exp: 'a) Sai vì số neutron N = 39 - 19 = 20; b) Đúng; c) Đúng; d) Đúng (19p + 20n + 19e = 58).'
+        },
+        {
+          q: 'Một nguyên tử X có tổng số hạt cơ bản bằng 52, trong đó số hạt mang điện nhiều hơn số hạt không mang điện là 16:',
+          items: [
+            { text: 'a) Số hạt proton của nguyên tử X là 17.', ans: true },
+            { text: 'b) Số hạt neutron của nguyên tử X là 18.', ans: true },
+            { text: 'c) Số khối của nguyên tử X bằng 34.', ans: false },
+            { text: 'd) Nguyên tử X thuộc nguyên tố Chlorine.', ans: true }
+          ],
+          exp: '2Z + N = 52 và 2Z - N = 16 ⇒ Z = 17, N = 18 ⇒ A = 17 + 18 = 35 (sai ý c), Z = 17 là Chlorine (đúng ý d).'
+        }
+      ],
+      short: [
+        { q: 'Nguyên tử Oxygen (O) có 8 proton và 8 neutron. Số khối của nguyên tử O bằng bao nhiêu?', ans: 16, tol: 0, exp: 'A = Z + N = 8 + 8 = 16.' },
+        { q: 'Nguyên tử Fluorine (F) có số hiệu nguyên tử Z = 9 và số khối A = 19. Số hạt neutron của F là bao nhiêu?', ans: 10, tol: 0, exp: 'N = A - Z = 19 - 9 = 10.' },
+        { q: 'Nguyên tử Magnesium (Mg) có 12 proton và 12 neutron. Tổng số hạt (p, n, e) trong nguyên tử Mg là bao nhiêu?', ans: 36, tol: 0, exp: 'Tổng số hạt = 12p + 12e + 12n = 36.' },
+        { q: 'Đổi kích thước 2,5 Å ra đơn vị picomet (pm). Nhập giá trị số:', ans: 250, tol: 0.1, exp: '1 Å = 100 pm ⇒ 2,5 Å = 250 pm.' },
+        { q: 'Đổi kích thước 150 pm ra đơn vị Angstrom (Å). Nhập giá trị số:', ans: 1.5, tol: 0.01, exp: '150 pm = 150 / 100 = 1,5 Å.' },
+        { q: 'Một nguyên tử X có 15 electron và 16 neutron. Số khối của X là bao nhiêu?', ans: 31, tol: 0, exp: 'p = e = 15 ⇒ A = 15 + 16 = 31.' },
+        { q: 'Hạt nhân nguyên tử Calcium (Ca) có 20 proton và 20 neutron. Khối lượng nguyên tử Ca xấp xỉ bằng bao nhiêu amu?', ans: 40, tol: 0, exp: 'Khối lượng theo amu ≈ A = 20 + 20 = 40 amu.' },
+        { q: 'Tổng số hạt cơ bản trong nguyên tử X là 28, số hạt không mang điện là 10. Số proton của X là bao nhiêu?', ans: 9, tol: 0, exp: '2p + 10 = 28 ⇒ 2p = 18 ⇒ p = 9.' },
+        { q: 'Nguyên tử Zinc (Zn) có Z = 30 và A = 65. Số hạt mang điện trong một nguyên tử Zn là bao nhiêu?', ans: 60, tol: 0, exp: 'Số hạt mang điện = p + e = 30 + 30 = 60.' },
+        { q: 'Một nguyên tử có điện tích hạt nhân +26 và có 30 neutron. Số khối của nguyên tử đó bằng bao nhiêu?', ans: 56, tol: 0, exp: 'Z = 26, N = 30 ⇒ A = 26 + 30 = 56.' },
+        { q: 'Nguyên tử Sulfur (S) có số khối A = 32 và 16 neutron. Số electron của nguyên tử S bằng bao nhiêu?', ans: 16, tol: 0, exp: 'Z = 32 - 16 = 16 ⇒ e = Z = 16.' },
+        { q: 'Đường kính nguyên tử Carbon khoảng 0,154 nm. Đổi giá trị này sang Angstrom (Å):', ans: 1.54, tol: 0.01, exp: '1 nm = 10 Å ⇒ 0,154 nm = 1,54 Å.' },
+        { q: 'Một nguyên tử Y có 14 proton và số khối bằng 28. Số neutron của Y là bao nhiêu?', ans: 14, tol: 0, exp: 'N = 28 - 14 = 14.' },
+        { q: 'Tổng số hạt trong nguyên tử M là 46, số hạt mang điện nhiều hơn số hạt không mang điện là 14. Số hiệu nguyên tử Z của M là:', ans: 15, tol: 0, exp: '2Z + N = 46 và 2Z - N = 14 ⇒ 4Z = 60 ⇒ Z = 15.' },
+        { q: 'Khối lượng 1 nguyên tử Helium bằng 4 amu. Đổi ra gam được a · 10⁻²⁴ gam. Giá trị của a (làm tròn 2 chữ số thập phân) là:', ans: 6.64, tol: 0.03, exp: '4 × 1,6605 · 10⁻²⁴ = 6,642 · 10⁻²⁴ g ⇒ a = 6,64.' }
+      ]
+    };
+
+    // ==================== 8. NGÂN HÀNG CÂU HỎI CỦNG CỐ BÀI 2 (30 MCQ + 10 Đ/S + 20 TRẢ LỜI NGẮN = 60 CÂU) ====================
+    const quiz2Bank = {
+      mcq: [
+        { q: 'Nguyên tố hóa học là tập hợp những nguyên tử có cùng:', opts: ['Điện tích hạt nhân (số proton).', 'Số khối A.', 'Số hạt neutron.', 'Khối lượng nguyên tử.'], ans: 0, exp: 'Nguyên tố hóa học là tập hợp những nguyên tử có cùng số proton (cùng điện tích hạt nhân).' },
+        { q: 'Số hiệu nguyên tử (Z) của một nguyên tố hóa học bằng:', opts: ['Số đơn vị điện tích hạt nhân.', 'Số hạt neutron trong hạt nhân.', 'Tổng số hạt proton và neutron.', 'Nguyên tử khối trung bình.'], ans: 0, exp: 'Z = số đơn vị điện tích hạt nhân = số proton = số electron.' },
+        { q: `Trong kí hiệu nguyên tử ${nuc(39,19,'K')}, số hiệu nguyên tử và số khối lần lượt là:`, opts: ['19 và 39.', '39 và 19.', '19 và 20.', '20 và 39.'], ans: 0, exp: 'Chỉ số dưới Z = 19 (số hiệu nguyên tử), chỉ số trên A = 39 (số khối).' },
+        { q: `Nguyên tử ${nuc(24,12,'Mg')} có số hạt proton, neutron và electron lần lượt là:`, opts: ['12, 12, 12.', '12, 24, 12.', '24, 12, 12.', '12, 12, 24.'], ans: 0, exp: 'Z = 12 ⇒ p = e = 12; N = 24 - 12 = 12.' },
+        { q: 'Các đồng vị của cùng một nguyên tố hóa học là những nguyên tử có:', opts: ['Cùng số proton nhưng khác số neutron.', 'Cùng số neutron nhưng khác số proton.', 'Cùng số khối nhưng khác số proton.', 'Cùng số proton và cùng số khối.'], ans: 0, exp: 'Đồng vị có cùng Z (cùng số proton) nhưng khác N (khác số neutron).' },
+        { q: `Cho các kí hiệu nguyên tử sau: ${nuc(12,6,'X')}, ${nuc(14,7,'Y')}, ${nuc(13,6,'Z')}, ${nuc(14,6,'T')}. Các nguyên tử thuộc cùng một nguyên tố hóa học là:`, opts: ['X, Z và T.', 'Y và T.', 'Chỉ có X và Z.', 'X, Y, Z và T.'], ans: 0, exp: 'X, Z, T đều có Z = 6 nên cùng thuộc nguyên tố Carbon.' },
+        { q: `Kí hiệu của nguyên tử có 8 proton và 10 neutron là:`, opts: [nuc(18,8,'O'), nuc(10,8,'O'), nuc(16,8,'O'), nuc(8,18,'O')], ans: 0, exp: `Z = 8, A = 8 + 10 = 18 → ${nuc(18,8,'O')}.` },
+        { q: 'Nguyên tử khối của một nguyên tử có giá trị xấp xỉ bằng:', opts: ['Số khối (A).', 'Số hiệu nguyên tử (Z).', 'Số hạt neutron (N).', 'Số hạt electron (e).'], ans: 0, exp: 'Vì 1p ≈ 1 amu, 1n ≈ 1 amu nên nguyên tử khối xấp xỉ số khối A = Z + N.' },
+        { q: 'Hydrogen có 3 đồng vị bền/phóng xạ tự nhiên là Protium, Deuterium và Tritium. Chúng khác nhau về:', opts: ['Số hạt neutron.', 'Số hạt proton.', 'Số hạt electron.', 'Tính chất hóa học đặc trưng.'], ans: 0, exp: 'Protium (0n), Deuterium (1n), Tritium (2n) khác nhau về số neutron.' },
+        { q: `Nguyên tử ${nuc(65,29,'Cu')} có số hạt neutron là:`, opts: ['36.', '29.', '65.', '94.'], ans: 0, exp: 'N = A - Z = 65 - 29 = 36.' },
+        { q: 'Trong tự nhiên, Chlorine có hai đồng vị là ³⁵Cl (75,77%) và ³⁷Cl (24,23%). Nguyên tử khối trung bình của Cl là:', opts: ['35,48.', '36,00.', '35,50.', '36,52.'], ans: 0, exp: 'A_tb = (35×75,77 + 37×24,23)/100 = 35,48.' },
+        { q: 'Copper (Cu) có 2 đồng vị ⁶³Cu (69,15%) và ⁶⁵Cu (30,85%). Nguyên tử khối trung bình của Cu là:', opts: ['63,62.', '64,00.', '63,50.', '64,38.'], ans: 0, exp: 'A_tb = (63×69,15 + 65×30,85)/100 = 63,617 ≈ 63,62.' },
+        { q: 'Silver (Ag) có 2 đồng vị ¹⁰⁷Ag (51,86%) và ¹⁰⁹Ag (48,14%). Nguyên tử khối trung bình của Ag là:', opts: ['107,96.', '108,00.', '108,50.', '107,52.'], ans: 0, exp: 'A_tb = (107×51,86 + 109×48,14)/100 = 107,96.' },
+        { q: 'Bromine có hai đồng vị ⁷⁹Br và ⁸¹Br. Biết nguyên tử khối trung bình của Br là 79,91. Tỉ lệ % số nguyên tử của ⁷⁹Br là:', opts: ['54,5%.', '45,5%.', '50,0%.', '60,0%.'], ans: 0, exp: '[79x + 81(100-x)]/100 = 79,91 ⇒ 2x = 109 ⇒ x = 54,5%.' },
+        { q: 'Boron có 2 đồng vị ¹⁰B và ¹¹B với nguyên tử khối trung bình là 10,81. Phần trăm số nguyên tử đồng vị ¹¹B là:', opts: ['81%.', '19%.', '50%.', '80%.'], ans: 0, exp: '[10(100-y) + 11y]/100 = 10,81 ⇒ y = 81%.' },
+        { q: 'Phương pháp vật lí hiện đại dùng để xác định thành phần đồng vị và nguyên tử khối của các nguyên tố là:', opts: ['Phổ khối lượng (MS).', 'Sắc kí giấy.', 'Chưng cất phân đoạn.', 'Chiết lỏng - lỏng.'], ans: 0, exp: 'Phổ khối lượng (Mass Spectrometry - MS) cho biết số khối và tỉ lệ % các đồng vị.' },
+        { q: `Cặp nguyên tử nào sau đây là đồng vị của nhau?`, opts: [`${nuc(16,8,'O')} và ${nuc(17,8,'O')}.`, `${nuc(14,6,'C')} và ${nuc(14,7,'N')}.`, `${nuc(40,19,'K')} và ${nuc(40,20,'Ca')}.`, `${nuc(23,11,'Na')} và ${nuc(24,12,'Mg')}.`], ans: 0, exp: '¹⁶₈O và ¹⁷₈O có cùng Z = 8 nên là đồng vị.' },
+        { q: `Phân tử nước nặng D₂O được tạo từ đồng vị ${nuc(2,1,'H')} và ${nuc(16,8,'O')} có phân tử khối là:`, opts: ['20.', '18.', '19.', '22.'], ans: 0, exp: 'M(D₂O) = 2×2 + 16 = 20.' },
+        { q: 'Có 2 đồng vị ³⁵Cl, ³⁷Cl và 2 đồng vị ¹H, ²H. Số loại phân tử HCl khác nhau có thể tạo thành là:', opts: ['4.', '2.', '3.', '6.'], ans: 0, exp: '2 cách chọn H × 2 cách chọn Cl = 4 loại phân tử (¹H³⁵Cl, ¹H³⁷Cl, ²H³⁵Cl, ²H³⁷Cl).' },
+        { q: 'Có 2 đồng vị ⁶³Cu, ⁶⁵Cu và 3 đồng vị ¹⁶O, ¹⁷O, ¹⁸O. Số loại phân tử CuO khác nhau có thể tạo thành là:', opts: ['6.', '5.', '8.', '9.'], ans: 0, exp: '2 cách chọn Cu × 3 cách chọn O = 6 loại phân tử CuO.' },
+        { q: 'Nguyên tố X có 2 đồng vị X₁ và X₂ tỉ lệ số nguyên tử là 3 : 1. Biết X₁ có 35 proton và 44 neutron; X₂ có nhiều hơn X₁ là 2 neutron. Nguyên tử khối trung bình của X là:', opts: ['79,5.', '80,0.', '79,25.', '80,5.'], ans: 0, exp: 'A₁ = 35 + 44 = 79 (chiếm 75%); A₂ = 81 (chiếm 25%) ⇒ A_tb = (79×3 + 81×1)/4 = 79,5.' },
+        { q: `Nguyên tử X có tổng số hạt p, n, e là 58. Biết số khối A = 39. Kí hiệu nguyên tử của X là:`, opts: [nuc(39,19,'X'), nuc(39,20,'X'), nuc(58,19,'X'), nuc(39,38,'X')], ans: 0, exp: '2Z + N = 58 mà Z + N = 39 ⇒ Z = 19, A = 39 ⇒ ³⁹₁₉X.' },
+        { q: 'Trong tự nhiên, Magnesium có 3 đồng vị: ²⁴Mg (78,99%), ²⁵Mg (10,00%) và ²⁶Mg (11,01%). Nguyên tử khối trung bình của Mg là:', opts: ['24,32.', '24,50.', '25,00.', '24,12.'], ans: 0, exp: 'A_tb = (24×78,99 + 25×10 + 26×11,01)/100 = 24,32.' },
+        { q: 'Kí hiệu hóa học của nguyên tố Potassium (Z = 19) là:', opts: ['K.', 'P.', 'Po.', 'Pt.'], ans: 0, exp: 'Potassium có kí hiệu hóa học là K (từ tiếng Latin Kalium).' },
+        { q: 'Kí hiệu hóa học của nguyên tố Sodium (Z = 11) là:', opts: ['Na.', 'So.', 'S.', 'Sn.'], ans: 0, exp: 'Sodium có kí hiệu hóa học là Na (từ tiếng Latin Natrium).' },
+        { q: 'Nguyên tử X có 20 electron và số khối A = 40. Số hạt neutron trong X là:', opts: ['20.', '40.', '60.', '10.'], ans: 0, exp: 'Z = e = 20 ⇒ N = 40 - 20 = 20.' },
+        { q: 'Tổng số hạt cơ bản trong nguyên tử ³¹₁₅P là:', opts: ['46.', '31.', '15.', '61.'], ans: 0, exp: 'p = 15, e = 15, n = 31 - 15 = 16 ⇒ Tổng = 15 + 15 + 16 = 46.' },
+        { q: 'Đồng vị phóng xạ nào sau đây được dùng trong y học để điều trị ung thư tuyến giáp?', opts: ['¹³¹I.', '¹⁴C.', '²³⁵U.', '³H.'], ans: 0, exp: 'Iodine-131 (¹³¹I) được dùng phổ biến trong điều trị bệnh tuyến giáp.' },
+        { q: 'Một nguyên tố R có hai đồng vị có số khối là A₁ và A₂. Nguyên tử khối trung bình của R luôn thỏa mãn:', opts: ['A₁ < A_tb < A₂ (với A₁ < A₂).', 'A_tb = (A₁ + A₂)/2 trong mọi trường hợp.', 'A_tb > A₂.', 'A_tb < A₁.'], ans: 0, exp: 'Giá trị trung bình luôn nằm giữa giá trị nhỏ nhất và lớn nhất của các đồng vị.' },
+        { q: 'Phần trăm khối lượng của đồng vị ³⁵Cl (chiếm 75,77% số nguyên tử Cl) trong phân tử NaCl (Na = 23, A_tb(Cl) = 35,48) xấp xỉ bằng:', opts: ['45,35%.', '75,77%.', '60,67%.', '35,00%.'], ans: 0, exp: '%m(³⁵Cl) = (0,7577 × 35) / (23 + 35,48) × 100% = 45,35%.' }
+      ],
+      tf: [
+        {
+          q: 'Cho các phát biểu về nguyên tố hóa học và kí hiệu nguyên tử:',
+          items: [
+            { text: 'a) Những nguyên tử có cùng số hiệu nguyên tử Z đều thuộc cùng một nguyên tố hóa học.', ans: true },
+            { text: 'b) Kí hiệu nguyên tử ²³₁₁Na cho biết nguyên tử Sodium có 11 proton và 23 neutron.', ans: false },
+            { text: 'c) Số hiệu nguyên tử Z bằng số đơn vị điện tích hạt nhân và bằng số electron của nguyên tử.', ans: true },
+            { text: 'd) Hai nguyên tử ⁴⁰₁₈Ar và ⁴⁰₂₀Ca thuộc cùng một nguyên tố hóa học vì có cùng số khối 40.', ans: false }
+          ],
+          exp: 'a) Đúng; b) Sai (có 23 - 11 = 12 neutron); c) Đúng; d) Sai vì khác số proton Z.'
+        },
+        {
+          q: 'Xét khái niệm và tính chất của các đồng vị:',
+          items: [
+            { text: 'a) Các đồng vị của cùng một nguyên tố có cùng số proton nhưng khác số neutron.', ans: true },
+            { text: 'b) Các đồng vị của cùng một nguyên tố có tính chất vật lí hoàn toàn giống nhau.', ans: false },
+            { text: 'c) Đồng vị ¹⁴₆C được dùng để xác định tuổi các mẫu vật khảo cổ học.', ans: true },
+            { text: 'd) Tất cả các đồng vị của mọi nguyên tố đều bền vững và không phóng xạ.', ans: false }
+          ],
+          exp: 'a) Đúng; b) Sai (khác khối lượng nên khác tính chất vật lí như tỉ khối, nhiệt độ sôi...); c) Đúng; d) Sai (có nhiều đồng vị phóng xạ).'
+        },
+        {
+          q: 'Cho phổ khối lượng của Chlorine gồm 2 đồng vị ³⁵₁₇Cl (75,77%) và ³⁷₁₇Cl (24,23%):',
+          items: [
+            { text: 'a) Hạt nhân của đồng vị ³⁵₁₇Cl có 18 neutron, còn hạt nhân ³⁷₁₇Cl có 20 neutron.', ans: true },
+            { text: 'b) Nguyên tử khối trung bình của Chlorine bằng 36,00.', ans: false },
+            { text: 'c) Trong 1000 nguyên tử Chlorine tự nhiên có khoảng 758 nguyên tử ³⁵₁₇Cl.', ans: true },
+            { text: 'd) Hai đồng vị ³⁵₁₇Cl và ³⁷₁₇Cl có số electron ở lớp vỏ bằng nhau và bằng 17.', ans: true }
+          ],
+          exp: 'a) Đúng; b) Sai (A_tb = 35,48); c) Đúng (75,77% của 1000 ≈ 758); d) Đúng.'
+        },
+        {
+          q: 'Cho các nguyên tử sau: ¹²₆X, ¹⁴₇Y, ¹³₆Z, ¹⁶₈T, ¹⁸₈M:',
+          items: [
+            { text: 'a) Có tất cả 3 nguyên tố hóa học trong dãy trên.', ans: true },
+            { text: 'b) X và Z là hai đồng vị của cùng một nguyên tố hóa học.', ans: true },
+            { text: 'c) T và M là hai đồng vị của nguyên tố Oxygen (Z = 8).', ans: true },
+            { text: 'd) Nguyên tử Y có số neutron bằng 14.', ans: false }
+          ],
+          exp: 'a) Đúng (Z = 6, 7, 8); b) Đúng (cùng Z=6); c) Đúng (cùng Z=8); d) Sai (N = 14 - 7 = 7).'
+        },
+        {
+          q: 'Hydrogen có 3 đồng vị ¹₁H, ²₁H, ³₁H và Chlorine có 2 đồng vị ³⁵₁₇Cl, ³⁷₁₇Cl:',
+          items: [
+            { text: 'a) Có tối đa 6 loại phân tử HCl khác nhau được tạo từ các đồng vị trên.', ans: true },
+            { text: 'b) Phân tử HCl có phân tử khối nhỏ nhất là 36.', ans: true },
+            { text: 'c) Phân tử HCl có phân tử khối lớn nhất là 40.', ans: true },
+            { text: 'd) Tất cả các phân tử HCl trên đều có tính chất hóa học giống nhau.', ans: true }
+          ],
+          exp: 'a) Đúng (3×2=6); b) Đúng (¹H³⁵Cl = 36); c) Đúng (³H³⁷Cl = 40); d) Đúng.'
+        },
+        {
+          q: 'Nguyên tố Copper (Cu) có nguyên tử khối trung bình bằng 63,54 gồm 2 đồng vị ⁶³₂₉Cu và ⁶⁵₂₉Cu:',
+          items: [
+            { text: 'a) Đồng vị ⁶³₂₉Cu chiếm tỉ lệ phần trăm số nguyên tử lớn hơn đồng vị ⁶⁵₂₉Cu.', ans: true },
+            { text: 'b) Tỉ lệ phần trăm số nguyên tử của đồng vị ⁶³₂₉Cu bằng 73%.', ans: true },
+            { text: 'c) Hạt nhân đồng vị ⁶⁵₂₉Cu có 36 hạt neutron.', ans: true },
+            { text: 'd) Tổng số hạt mang điện trong một nguyên tử ⁶³₂₉Cu là 63.', ans: false }
+          ],
+          exp: 'a) Đúng (63,54 gần 63 hơn); b) Đúng ([63x+65(100-x)]/100=63,54 ⇒ x=73%); c) Đúng (65-29=36); d) Sai (p+e = 29+29 = 58).'
+        },
+        {
+          q: 'Xét nguyên tử Potassium có kí hiệu ³⁹₁₉K:',
+          items: [
+            { text: 'a) Số hiệu nguyên tử của Potassium là 19.', ans: true },
+            { text: 'b) Số khối của nguyên tử này là 39.', ans: true },
+            { text: 'c) Nguyên tử khối của Potassium xấp xỉ 39 amu.', ans: true },
+            { text: 'd) Trong hạt nhân nguyên tử ³⁹₁₉K có 19 electron.', ans: false }
+          ],
+          exp: 'a, b, c) Đúng; d) Sai vì electron nằm ở vỏ nguyên tử, không nằm trong hạt nhân.'
+        },
+        {
+          q: 'Trong tự nhiên, Magnesium có 3 đồng vị ²⁴Mg (79%), ²⁵Mg (10%) và ²⁶Mg (11%):',
+          items: [
+            { text: 'a) Cả 3 đồng vị của Mg đều có 12 proton và 12 electron.', ans: true },
+            { text: 'b) Số neutron của 3 đồng vị lần lượt là 12, 13 và 14.', ans: true },
+            { text: 'c) Nguyên tử khối trung bình của Mg bằng 24,32.', ans: true },
+            { text: 'd) Nếu có 200 nguyên tử ²⁵Mg thì có 1580 nguyên tử ²⁴Mg.', ans: true }
+          ],
+          exp: 'Tất cả 4 ý đều đúng (d: 10% ứng với 200 nguyên tử ⇒ 79% ứng với 1580 nguyên tử).'
+        },
+        {
+          q: 'Xét công thức tính nguyên tử khối trung bình Ā = (X·a + Y·b)/100:',
+          items: [
+            { text: 'a) X, Y là nguyên tử khối (hoặc số khối) của các đồng vị.', ans: true },
+            { text: 'b) a, b là phần trăm khối lượng của mỗi đồng vị trong tự nhiên.', ans: false },
+            { text: 'c) Tổng tỉ lệ phần trăm số nguyên tử a + b luôn bằng 100.', ans: true },
+            { text: 'd) Giá trị Ā trên bảng tuần hoàn thường là số thập phân do nhiều nguyên tố có nhiều đồng vị.', ans: true }
+          ],
+          exp: 'a) Đúng; b) Sai (a, b là phần trăm số nguyên tử, không phải % khối lượng); c, d) Đúng.'
+        },
+        {
+          q: 'Cho hai nguyên tử X (17p, 18n) và Y (17e, 20n):',
+          items: [
+            { text: 'a) X và Y là hai đồng vị của nguyên tố Chlorine (Z = 17).', ans: true },
+            { text: 'b) Kí hiệu của X là ³⁵₁₇Cl và kí hiệu của Y là ³⁷₁₇Cl.', ans: true },
+            { text: 'c) Nguyên tử Y nặng hơn nguyên tử X khoảng 2 amu.', ans: true },
+            { text: 'd) X và Y có số khối bằng nhau.', ans: false }
+          ],
+          exp: 'a, b, c) Đúng; d) Sai vì A(X) = 35 còn A(Y) = 37.'
+        }
+      ],
+      short: [
+        { q: 'Nguyên tử Calcium có 20 proton và 20 neutron. Số hiệu nguyên tử Z của Ca là bao nhiêu?', ans: 20, tol: 0, exp: 'Z = số proton = 20.' },
+        { q: 'Kí hiệu nguyên tử ⁵⁶₂₆Fe cho biết số neutron trong hạt nhân Fe là bao nhiêu?', ans: 30, tol: 0, exp: 'N = 56 - 26 = 30.' },
+        { q: 'Nguyên tử Aluminium có 13 proton và 14 neutron. Số khối A viết trên kí hiệu nguyên tử Al là:', ans: 27, tol: 0, exp: 'A = 13 + 14 = 27.' },
+        { q: 'Cho các nguyên tử: ¹²₆C, ¹⁴₇N, ¹³₆C, ¹⁶₈O, ¹⁸₈O, ¹⁴₆C. Có bao nhiêu nguyên tố hóa học trong các nguyên tử trên?', ans: 3, tol: 0, exp: 'Có 3 giá trị Z khác nhau (6, 7, 8) ⇒ 3 nguyên tố.' },
+        { q: 'Cho dãy các nguyên tử: ¹²₆C, ¹⁴₇N, ¹³₆C, ¹⁶₈O, ¹⁴₆C. Có bao nhiêu nguyên tử là đồng vị của Carbon (Z = 6)?', ans: 3, tol: 0, exp: 'Gồm ¹²₆C, ¹³₆C, ¹⁴₆C (3 đồng vị).' },
+        { q: 'Hydrogen có 3 đồng vị và Oxygen có 3 đồng vị. Có tối đa bao nhiêu loại phân tử H₂O khác nhau?', ans: 18, tol: 0, exp: '6 cặp H × 3 đồng vị O = 18.' },
+        { q: 'Nitrogen có 2 đồng vị ¹⁴N (99,63%) và ¹⁵N (0,37%). Tính nguyên tử khối trung bình của N (làm tròn 2 chữ số thập phân):', ans: 14.00, tol: 0.02, exp: '(14×99,63 + 15×0,37)/100 = 14,0037 ≈ 14,00.' },
+        { q: 'Carbon có 2 đồng vị ¹²C (98,89%) và ¹³C (1,11%). Tính nguyên tử khối trung bình của C (làm tròn 2 chữ số thập phân):', ans: 12.01, tol: 0.02, exp: '(12×98,89 + 13×1,11)/100 = 12,0111 ≈ 12,01.' },
+        { q: 'Gallium (Ga) có 2 đồng vị ⁶⁹Ga (60,1%) và ⁷¹Ga (39,9%). Tính nguyên tử khối trung bình của Ga (làm tròn 2 chữ số thập phân):', ans: 69.80, tol: 0.03, exp: '(69×60,1 + 71×39,9)/100 = 69,798 ≈ 69,80.' },
+        { q: 'Antimony (Sb) có 2 đồng vị ¹²¹Sb (57,2%) và ¹²³Sb (42,8%). Tính nguyên tử khối trung bình của Sb (làm tròn 2 chữ số thập phân):', ans: 121.86, tol: 0.03, exp: '(121×57,2 + 123×42,8)/100 = 121,856 ≈ 121,86.' },
+        { q: 'Copper có 2 đồng vị ⁶³Cu và ⁶⁵Cu với Ā = 63,54. Tính tỉ lệ % số nguyên tử của đồng vị ⁶⁵Cu:', ans: 27, tol: 0.1, exp: '[63(100-y) + 65y]/100 = 63,54 ⇒ 2y = 54 ⇒ y = 27%.' },
+        { q: 'Rubidium (Rb) có 2 đồng vị ⁸⁵Rb và ⁸⁷Rb với Ā = 85,56. Tính tỉ lệ % số nguyên tử của đồng vị ⁸⁵Rb:', ans: 72, tol: 0.1, exp: '[85x + 87(100-x)]/100 = 85,56 ⇒ 2x = 144 ⇒ x = 72%.' },
+        { q: 'Lithium có 2 đồng vị ⁶Li và ⁷Li với Ā = 6,925. Tính tỉ lệ % số nguyên tử của đồng vị ⁷Li (làm tròn 1 chữ số thập phân):', ans: 92.5, tol: 0.1, exp: '[6(100-y) + 7y]/100 = 6,925 ⇒ y = 92,5%.' },
+        { q: 'Phân tử nước siêu nặng T₂O được tạo từ đồng vị ³₁H và ¹⁸₈O có phân tử khối bằng bao nhiêu?', ans: 24, tol: 0, exp: 'M = 2×3 + 18 = 24.' },
+        { q: 'Trong 100 nguyên tử Chlorine có 76 nguyên tử ³⁵Cl và 24 nguyên tử ³⁷Cl. Nguyên tử khối trung bình của Cl là:', ans: 35.48, tol: 0.02, exp: '(35×76 + 37×24)/100 = 35,48.' },
+        { q: 'Silicon có 3 đồng vị: ²⁸Si (92,23%), ²⁹Si (4,67%) và ³⁰Si (3,10%). Tính nguyên tử khối trung bình của Si (làm tròn 2 chữ số thập phân):', ans: 28.11, tol: 0.03, exp: '(28×92,23 + 29×4,67 + 30×3,10)/100 = 28,1087 ≈ 28,11.' },
+        { q: 'Tổng số hạt cơ bản trong nguyên tử ²⁷₁₃Al bằng bao nhiêu?', ans: 40, tol: 0, exp: '13p + 13e + 14n = 40.' },
+        { q: 'Một nguyên tử X có 19 proton và 21 neutron. Số khối của X là bao nhiêu?', ans: 40, tol: 0, exp: 'A = 19 + 21 = 40.' },
+        { q: 'Phần trăm khối lượng của đồng vị ³⁵Cl (chiếm 75,77% số nguyên tử Cl) trong phân tử HCl (H=1, Ā(Cl)=35,48) bằng bao nhiêu % (làm tròn 2 chữ số thập phân)?', ans: 72.70, tol: 0.05, exp: '(0,7577 × 35) / (1 + 35,48) × 100% = 72,70%.' },
+        { q: 'Một nguyên tố X có 2 đồng vị X₁ (chiếm 80%) và X₂ (chiếm 20%). Biết X₁ có số khối 10, nguyên tử khối trung bình của X là 10,2. Số khối của X₂ là:', ans: 11, tol: 0, exp: '(10×80 + A₂×20)/100 = 10,2 ⇒ 800 + 20A₂ = 1020 ⇒ A₂ = 11.' }
+      ]
+    };
+
+    // ==================== 9. HỆ THỐNG RENDER, TRỘN ĐỀ & CHẤM ĐIỂM CỦNG CỐ ====================
+    const activeQuizzes = { 1: null, 2: null };
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildShuffledQuiz(lessonNum) {
+      const bank = lessonNum === 1 ? quiz1Bank : quiz2Bank;
+      const shuffledMcq = shuffleArray(bank.mcq).map(item => {
+        const taggedOpts = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+        const mixedOpts = shuffleArray(taggedOpts);
+        const newAnsIdx = mixedOpts.findIndex(o => o.isCorrect);
+        return {
+          q: item.q,
+          opts: mixedOpts.map(o => o.text),
+          ans: newAnsIdx,
+          exp: item.exp
+        };
+      });
+
+      const shuffledTf = shuffleArray(bank.tf);
+      const shuffledShort = shuffleArray(bank.short);
+
+      activeQuizzes[lessonNum] = {
+        mcq: shuffledMcq,
+        tf: shuffledTf,
+        short: shuffledShort
+      };
+    }
+
+    function renderQuiz(lessonNum) {
+      if (!activeQuizzes[lessonNum]) buildShuffledQuiz(lessonNum);
+      const qData = activeQuizzes[lessonNum];
+      const container = document.getElementById(`quiz${lessonNum}-container`);
+      const letters = ['A', 'B', 'C', 'D'];
+
+      let html = `
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-sky-200 space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h4 class="text-lg font-extrabold text-sky-900">PHẦN I. Trắc nghiệm nhiều lựa chọn (${qData.mcq.length} câu)</h4>
+            <span class="text-xs font-bold bg-sky-100 text-sky-800 px-3 py-1 rounded-full">Chọn 1 đáp án đúng nhất</span>
+          </div>
+          <div class="space-y-4">
+            ${qData.mcq.map((item, idx) => `
+              <div id="q${lessonNum}-mcq-card-${idx}" class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-3">
+                <p class="text-sm sm:text-base text-slate-800 font-medium"><span class="font-extrabold text-sky-700">Câu ${idx + 1}:</span> ${item.q}</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                  ${item.opts.map((opt, oIdx) => `
+                    <label id="q${lessonNum}-mcq-lbl-${idx}-${oIdx}" class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-300 bg-white hover:bg-sky-50 cursor-pointer transition text-sm">
+                      <input type="radio" name="q${lessonNum}-mcq-${idx}" value="${oIdx}" class="w-4 h-4 accent-sky-600 shrink-0" />
+                      <span class="font-bold text-slate-600">${letters[oIdx]}.</span>
+                      <span class="text-slate-800">${opt}</span>
+                    </label>
+                  `).join('')}
+                </div>
+                <div id="q${lessonNum}-mcq-fb-${idx}" class="hidden text-xs p-3 rounded-xl"></div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      html += `
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-amber-200 space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h4 class="text-lg font-extrabold text-amber-900">PHẦN II. Trắc nghiệm Đúng / Sai (${qData.tf.length} câu)</h4>
+            <span class="text-xs font-bold bg-amber-100 text-amber-900 px-3 py-1 rounded-full">Chọn Đúng hoặc Sai cho mỗi ý a, b, c, d</span>
+          </div>
+          <div class="space-y-4">
+            ${qData.tf.map((item, idx) => `
+              <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-3">
+                <p class="text-sm sm:text-base text-slate-800 font-bold"><span class="text-amber-700">Câu ${idx + 1}:</span> ${item.q}</p>
+                <div class="divide-y divide-slate-200 bg-white rounded-xl border border-slate-200 overflow-hidden">
+                  ${item.items.map((sub, sIdx) => `
+                    <div id="q${lessonNum}-tf-row-${idx}-${sIdx}" class="p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+                      <span class="text-slate-800">${sub.text}</span>
+                      <div class="flex items-center gap-3 shrink-0">
+                        <label class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-50 border border-emerald-200 cursor-pointer font-bold text-emerald-800 text-xs">
+                          <input type="radio" name="q${lessonNum}-tf-${idx}-${sIdx}" value="true" class="accent-emerald-600" /> Đúng
+                        </label>
+                        <label class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-rose-50 border border-rose-200 cursor-pointer font-bold text-rose-800 text-xs">
+                          <input type="radio" name="q${lessonNum}-tf-${idx}-${sIdx}" value="false" class="accent-rose-600" /> Sai
+                        </label>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+                <div id="q${lessonNum}-tf-fb-${idx}" class="hidden text-xs p-3 rounded-xl"></div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      html += `
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-teal-200 space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h4 class="text-lg font-extrabold text-teal-900">PHẦN III. Trắc nghiệm trả lời ngắn (${qData.short.length} câu)</h4>
+            <span class="text-xs font-bold bg-teal-100 text-teal-900 px-3 py-1 rounded-full">Nhập giá trị số vào ô trả lời</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${qData.short.map((item, idx) => `
+              <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 flex flex-col justify-between space-y-3">
+                <p class="text-sm text-slate-800 font-medium"><span class="font-extrabold text-teal-700">Câu ${idx + 1}:</span> ${item.q}</p>
+                <div class="space-y-2">
+                  <input id="q${lessonNum}-short-inp-${idx}" type="text" placeholder="Nhập đáp án số..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                  <div id="q${lessonNum}-short-fb-${idx}" class="hidden text-xs p-2.5 rounded-xl"></div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function clearStudentError(lessonNum) {
+      const errEl = document.getElementById(`quiz${lessonNum}-student-error`);
+      const nameInp = document.getElementById(`quiz${lessonNum}-student-name`);
+      const classInp = document.getElementById(`quiz${lessonNum}-student-class`);
+      if (errEl) errEl.classList.add('hidden');
+      if (nameInp && nameInp.value.trim()) nameInp.classList.remove('border-rose-500', 'ring-2', 'ring-rose-300');
+      if (classInp && classInp.value.trim()) classInp.classList.remove('border-rose-500', 'ring-2', 'ring-rose-300');
+    }
+
+    function escapeHtmlText(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function gradeQuiz(lessonNum) {
+      const nameInp = document.getElementById(`quiz${lessonNum}-student-name`);
+      const classInp = document.getElementById(`quiz${lessonNum}-student-class`);
+      const errEl = document.getElementById(`quiz${lessonNum}-student-error`);
+      const studentName = nameInp ? nameInp.value.trim() : '';
+      const studentClass = classInp ? classInp.value.trim() : '';
+
+      if (!studentName || !studentClass) {
+        const missing = [];
+        if (!studentName) {
+          missing.push('Họ và tên HS');
+          if (nameInp) nameInp.classList.add('border-rose-500', 'ring-2', 'ring-rose-300');
+        }
+        if (!studentClass) {
+          missing.push('Lớp');
+          if (classInp) classInp.classList.add('border-rose-500', 'ring-2', 'ring-rose-300');
+        }
+        if (errEl) {
+          errEl.classList.remove('hidden');
+          errEl.innerHTML = `⚠️ Không thể nộp bài! Em vui lòng nhập đầy đủ <strong>${missing.join(' và ')}</strong> trước khi nộp bài.`;
+        }
+        const box = document.getElementById(`quiz${lessonNum}-student-box`);
+        if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (!studentName && nameInp) nameInp.focus();
+        else if (!studentClass && classInp) classInp.focus();
+        return;
+      }
+
+      clearStudentError(lessonNum);
+      const safeName = escapeHtmlText(studentName);
+      const safeClass = escapeHtmlText(studentClass);
+
+      const qData = activeQuizzes[lessonNum];
+      const letters = ['A', 'B', 'C', 'D'];
+      let mcqCorrect = 0;
+      let tfSubCorrect = 0;
+      const tfTotalSubs = qData.tf.length * 4;
+      let shortCorrect = 0;
+
+      qData.mcq.forEach((item, idx) => {
+        const selected = document.querySelector(`input[name="q${lessonNum}-mcq-${idx}"]:checked`);
+        const chosenVal = selected ? parseInt(selected.value) : -1;
+        const fb = document.getElementById(`q${lessonNum}-mcq-fb-${idx}`);
+        fb.classList.remove('hidden');
+
+        item.opts.forEach((_, oIdx) => {
+          const lbl = document.getElementById(`q${lessonNum}-mcq-lbl-${idx}-${oIdx}`);
+          lbl.className = 'flex items-center gap-2.5 p-3 rounded-xl border border-slate-300 bg-white text-sm';
+          if (oIdx === item.ans) {
+            lbl.className = 'flex items-center gap-2.5 p-3 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-sm font-bold text-emerald-900';
+          } else if (oIdx === chosenVal && chosenVal !== item.ans) {
+            lbl.className = 'flex items-center gap-2.5 p-3 rounded-xl border-2 border-rose-500 bg-rose-50 text-sm font-bold text-rose-900';
+          }
+        });
+
+        if (chosenVal === item.ans) {
+          mcqCorrect++;
+          fb.className = 'text-xs p-3 rounded-xl bg-emerald-100 text-emerald-900 border border-emerald-300';
+          fb.innerHTML = `✅ <strong>Đúng!</strong> (${letters[item.ans]}). <em>Giải thích:</em> ${item.exp}`;
+        } else {
+          fb.className = 'text-xs p-3 rounded-xl bg-rose-100 text-rose-900 border border-rose-300';
+          fb.innerHTML = `❌ <strong>Sai!</strong> Đáp án đúng là <strong>${letters[item.ans]}</strong>. <em>Giải thích:</em> ${item.exp}`;
+        }
+      });
+
+      qData.tf.forEach((item, idx) => {
+        let subRightInQ = 0;
+        item.items.forEach((sub, sIdx) => {
+          const selected = document.querySelector(`input[name="q${lessonNum}-tf-${idx}-${sIdx}"]:checked`);
+          const row = document.getElementById(`q${lessonNum}-tf-row-${idx}-${sIdx}`);
+          if (selected) {
+            const val = selected.value === 'true';
+            if (val === sub.ans) {
+              tfSubCorrect++;
+              subRightInQ++;
+              row.className = 'p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm bg-emerald-50';
+            } else {
+              row.className = 'p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm bg-rose-50';
+            }
+          } else {
+            row.className = 'p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm bg-amber-50';
+          }
+        });
+        const fb = document.getElementById(`q${lessonNum}-tf-fb-${idx}`);
+        fb.classList.remove('hidden');
+        fb.className = subRightInQ === 4
+          ? 'text-xs p-3 rounded-xl bg-emerald-100 text-emerald-900 border border-emerald-300'
+          : 'text-xs p-3 rounded-xl bg-amber-100 text-amber-950 border border-amber-300';
+        fb.innerHTML = `📊 Đúng <strong>${subRightInQ}/4</strong> ý. <em>Giải thích:</em> ${item.exp}`;
+      });
+
+      qData.short.forEach((item, idx) => {
+        const raw = document.getElementById(`q${lessonNum}-short-inp-${idx}`).value.trim().replace(',', '.');
+        const val = parseFloat(raw);
+        const fb = document.getElementById(`q${lessonNum}-short-fb-${idx}`);
+        fb.classList.remove('hidden');
+
+        if (!isNaN(val) && Math.abs(val - item.ans) <= item.tol) {
+          shortCorrect++;
+          fb.className = 'text-xs p-2.5 rounded-xl bg-emerald-100 text-emerald-900 border border-emerald-300';
+          fb.innerHTML = `✅ <strong>Chính xác!</strong> (${item.ans}). <em>Giải thích:</em> ${item.exp}`;
+        } else {
+          fb.className = 'text-xs p-2.5 rounded-xl bg-rose-100 text-rose-900 border border-rose-300';
+          fb.innerHTML = `❌ <strong>Chưa đúng!</strong> Đáp án: <strong>${item.ans}</strong>. <em>Giải thích:</em> ${item.exp}`;
+        }
+      });
+
+      const totalItems = qData.mcq.length + tfTotalSubs + qData.short.length;
+      const totalRight = mcqCorrect + tfSubCorrect + shortCorrect;
+      const score10 = ((totalRight / totalItems) * 10).toFixed(2);
+
+      const banner = document.getElementById(`quiz${lessonNum}-result-banner`);
+      banner.classList.remove('hidden');
+      banner.innerHTML = `
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+          <div class="space-y-1.5 text-center md:text-left">
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">Kết quả bài làm</span>
+              <span class="text-xs sm:text-sm font-extrabold bg-sky-100 text-sky-900 px-3 py-1 rounded-full border border-sky-200">🧑‍🎓 HS: ${safeName} &nbsp;•&nbsp; Lớp: ${safeClass}</span>
+            </div>
+            <h4 class="text-xl sm:text-2xl font-extrabold text-slate-900">Điểm quy đổi thang 10: <span class="text-emerald-600 text-3xl">${score10} / 10</span></h4>
+            <p class="text-xs sm:text-sm text-slate-600">
+              • Phần I (Nhiều lựa chọn): <strong>${mcqCorrect}/${qData.mcq.length}</strong> câu đúng &nbsp;|&nbsp;
+              • Phần II (Đúng/Sai): <strong>${tfSubCorrect}/${tfTotalSubs}</strong> ý đúng &nbsp;|&nbsp;
+              • Phần III (Trả lời ngắn): <strong>${shortCorrect}/${qData.short.length}</strong> câu đúng.
+            </p>
+          </div>
+          <button onclick="resetQuiz(${lessonNum})" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow">🔀 Làm lại & Trộn đề mới</button>
+        </div>
+      `;
+      banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetQuiz(lessonNum) {
+      document.getElementById(`quiz${lessonNum}-result-banner`).classList.add('hidden');
+      buildShuffledQuiz(lessonNum);
+      renderQuiz(lessonNum);
+      scrollToSection(lessonNum === 1 ? 'b1-m4' : 'b2-m5');
+    }
+
+    // ==================== 10. MÔ PHỎNG LẮP RÁP KÍ HIỆU NGUYÊN TỬ (BÀI 2 - MỤC II) ====================
+    const first20Elements = [
+      null,
+      { sym: 'H', name: 'Hydrogen' }, { sym: 'He', name: 'Helium' },
+      { sym: 'Li', name: 'Lithium' }, { sym: 'Be', name: 'Beryllium' },
+      { sym: 'B', name: 'Boron' }, { sym: 'C', name: 'Carbon' },
+      { sym: 'N', name: 'Nitrogen' }, { sym: 'O', name: 'Oxygen' },
+      { sym: 'F', name: 'Fluorine' }, { sym: 'Ne', name: 'Neon' },
+      { sym: 'Na', name: 'Sodium' }, { sym: 'Mg', name: 'Magnesium' },
+      { sym: 'Al', name: 'Aluminium' }, { sym: 'Si', name: 'Silicon' },
+      { sym: 'P', name: 'Phosphorus' }, { sym: 'S', name: 'Sulfur' },
+      { sym: 'Cl', name: 'Chlorine' }, { sym: 'Ar', name: 'Argon' },
+      { sym: 'K', name: 'Potassium' }, { sym: 'Ca', name: 'Calcium' }
+    ];
+
+    function updateAtomBuilder() {
+      const z = parseInt(document.getElementById('slider-z').value);
+      const n = parseInt(document.getElementById('slider-n').value);
+      const a = z + n;
+      const el = first20Elements[z];
+
+      document.getElementById('val-z').innerText = z;
+      document.getElementById('val-n').innerText = n;
+      document.getElementById('builder-name').innerText = `${el.name} (Z = ${z})`;
+      document.getElementById('builder-e').innerText = z;
+      document.getElementById('builder-charge').innerText = `+${z}`;
+      document.getElementById('builder-a').innerText = a;
+      document.getElementById('sym-a').innerText = a;
+      document.getElementById('sym-z').innerText = z;
+      document.getElementById('sym-x').innerText = el.sym;
+      document.getElementById('builder-desc').innerText = `${z} proton • ${n} neutron • ${z} electron`;
+    }
+
+    // ==================== KHỞI TẠO TOÀN BỘ ỨNG DỤNG ====================
+    window.addEventListener('resize', resizeAllCanvases);
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSubNav();
+      resizeAllCanvases();
+
+      attach3DDragControls('canvas-exp1', () => 1);
+      attach3DDragControls('canvas-exp2', () => 2);
+      attach3DDragControls('canvas-exp3', () => 3);
+      attach3DDragControls('canvas-zoom', () => activeZoomExp);
+      [1, 2, 3].forEach(syncCameraUI);
+
+      animateExperiments();
+      renderB1M2Exercises();
+      generateB1M3Exercises();
+      renderQuiz(1);
+
+      renderMiniMcqSection('b2-m1-exercises', b2m1Questions, 'b2m1');
+      updateAtomBuilder();
+      renderMiniMcqSection('b2-m2-exercises', b2m2Questions, 'b2m2');
+      renderMiniMcqSection('b2-m3-exercises', b2m3Questions, 'b2m3');
+      generateB2M4Exercises();
+      renderQuiz(2);
+    });
+  </script>
+</body>
+</html>
